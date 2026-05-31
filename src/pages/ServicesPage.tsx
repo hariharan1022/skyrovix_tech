@@ -166,8 +166,6 @@ const ServicesPage = () => {
       {/* ══ HERO BANNER ══════════════════════════════════ */}
       <section className="relative pt-32 pb-20 px-4 sm:px-6 overflow-hidden bg-white">
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none -z-10">
-          <div className="absolute -top-20 -left-20 w-[600px] h-[600px] bg-blue-100/40 rounded-full blur-[120px]" />
-          <div className="absolute top-10 right-0 w-[400px] h-[400px] bg-purple-100/30 rounded-full blur-[100px]" />
           <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:40px_40px] opacity-30" />
         </div>
 
@@ -297,7 +295,6 @@ const ServicesPage = () => {
 
       {/* ══ PROCESS SECTION ══════════════════════════════ */}
       <section className="py-20 md:py-28 px-4 sm:px-6 bg-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-50/60 rounded-full blur-[120px] pointer-events-none" />
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-14 md:mb-20">
             <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
@@ -381,8 +378,6 @@ const ServicesPage = () => {
       {/* ══ CTA SECTION ══════════════════════════════════ */}
       <section className="py-20 md:py-28 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-40 -left-20 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px]" />
-          <div className="absolute -bottom-40 -right-20 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[100px]" />
           <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:40px_40px] opacity-20" />
         </div>
         <div className="max-w-4xl mx-auto text-center relative z-10">

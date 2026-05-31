@@ -18,7 +18,7 @@ const team = [
     accent: 'from-blue-600 to-indigo-600',
     glowColor: 'rgba(99,102,241,0.18)',
     badgeBg: 'bg-blue-50 text-blue-700 border-blue-100',
-    social: { mail: 'mailto:vishal@skweb.com', linkedin: '#', github: '#' },
+    social: { mail: 'mailto:vishal@skyrovix.com', linkedin: '#', github: '#' },
     tag: 'Full Stack',
   },
   {
@@ -30,7 +30,7 @@ const team = [
     accent: 'from-purple-600 to-pink-600',
     glowColor: 'rgba(168,85,247,0.18)',
     badgeBg: 'bg-purple-50 text-purple-700 border-purple-100',
-    social: { mail: 'mailto:karthik@skweb.com', linkedin: '#', github: '#' },
+    social: { mail: 'mailto:karthik@skyrovix.com', linkedin: '#', github: '#' },
     tag: 'Design Lead',
   },
   {
@@ -42,7 +42,7 @@ const team = [
     accent: 'from-cyan-600 to-blue-600',
     glowColor: 'rgba(6,182,212,0.18)',
     badgeBg: 'bg-cyan-50 text-cyan-700 border-cyan-100',
-    social: { mail: 'mailto:faizal@skweb.com', linkedin: '#', github: '#' },
+    social: { mail: 'mailto:faizal@skyrovix.com', linkedin: '#', github: '#' },
     tag: 'Developer',
   },
   {
@@ -54,7 +54,7 @@ const team = [
     accent: 'from-emerald-600 to-teal-600',
     glowColor: 'rgba(16,185,129,0.18)',
     badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-    social: { mail: 'mailto:mahesh@skweb.com', linkedin: '#', github: '#' },
+    social: { mail: 'mailto:mahesh@skyrovix.com', linkedin: '#', github: '#' },
     tag: 'Backend',
   },
   {
@@ -66,7 +66,7 @@ const team = [
     accent: 'from-orange-500 to-red-600',
     glowColor: 'rgba(251,146,60,0.18)',
     badgeBg: 'bg-orange-50 text-orange-700 border-orange-100',
-    social: { mail: 'mailto:gandhi@skweb.com', linkedin: '#', github: '#' },
+    social: { mail: 'mailto:gandhi@skyrovix.com', linkedin: '#', github: '#' },
     tag: 'DevOps',
   },
   {
@@ -78,7 +78,7 @@ const team = [
     accent: 'from-violet-600 to-purple-600',
     glowColor: 'rgba(139,92,246,0.18)',
     badgeBg: 'bg-violet-50 text-violet-700 border-violet-100',
-    social: { mail: 'mailto:praveen@skweb.com', linkedin: '#', github: '#' },
+    social: { mail: 'mailto:praveen@skyrovix.com', linkedin: '#', github: '#' },
     tag: 'Frontend',
   },
 ];

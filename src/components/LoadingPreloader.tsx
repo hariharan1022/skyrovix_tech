@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Code2 } from 'lucide-react';
 
 const LoadingPreloader = () => {
   const [loading, setLoading] = useState(true);
@@ -22,49 +21,49 @@ const LoadingPreloader = () => {
             className="fixed inset-0 z-[9999] bg-white flex items-center justify-center overflow-hidden"
         >
           <div className="relative flex flex-col items-center">
-             <motion.div
-                initial={{ scale: 0.5, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="w-28 h-28 rounded-[2rem] bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center shadow-2xl shadow-blue-500/20 mb-10 overflow-hidden relative"
-             >
-                <Code2 className="text-white w-14 h-14 relative z-10" />
-                <motion.div 
-                   animate={{ 
-                      x: ['-200%', '200%'],
-                      rotate: [0, 45]
-                   }}
-                   transition={{ 
-                      repeat: Infinity, 
-                      duration: 1.5,
-                      ease: "linear" 
-                   }}
-                   className="absolute inset-0 bg-white/30 blur shadow-lg" 
-                />
-             </motion.div>
+              <motion.div
+                 initial={{ scale: 0.5, opacity: 0 }}
+                 animate={{ scale: 1, opacity: 1 }}
+                 transition={{ duration: 0.5, delay: 0.2 }}
+                 className="w-28 h-28 rounded-[2rem] overflow-hidden shadow-2xl shadow-purple-500/20 mb-10 relative"
+              >
+                 <img src="/logo.jpg" alt="Skyrovix Logo" className="w-full h-full object-cover" />
+                 <motion.div 
+                    animate={{ 
+                       x: ['-200%', '200%'],
+                       rotate: [0, 45]
+                    }}
+                    transition={{ 
+                       repeat: Infinity, 
+                       duration: 1.5,
+                       ease: "linear" 
+                    }}
+                    className="absolute inset-0 bg-white/30 blur shadow-lg" 
+                 />
+              </motion.div>
 
-             <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.8 }}
-                className="flex flex-col items-center"
-             >
-                <h3 className="text-3xl font-black font-outfit tracking-tighter text-slate-900 mb-3">
-                   SK <span className="text-primary italic">WEB</span> TECHNOLOGIES
-                </h3>
-                <div className="w-56 h-1.5 bg-slate-100 rounded-full relative overflow-hidden">
-                   <motion.div 
-                      initial={{ left: '-100%' }}
-                      animate={{ left: '100%' }}
-                      transition={{ 
-                         repeat: Infinity, 
-                         duration: 1.5,
-                         ease: "linear"
-                      }}
-                      className="absolute top-0 bottom-0 w-1/2 bg-gradient-to-r from-transparent via-primary to-transparent" 
-                   />
-                </div>
-                <p className="mt-6 text-[10px] font-black text-slate-400 tracking-[0.4em] uppercase">Innovating Digital Space</p>
+              <motion.div
+                 initial={{ opacity: 0, y: 10 }}
+                 animate={{ opacity: 1, y: 0 }}
+                 transition={{ duration: 0.5, delay: 0.8 }}
+                 className="flex flex-col items-center"
+              >
+                 <h3 className="text-3xl font-black font-outfit tracking-tighter text-slate-900 mb-3">
+                    SKYROVIX
+                 </h3>
+                 <div className="w-56 h-1.5 bg-slate-100 rounded-full relative overflow-hidden">
+                    <motion.div 
+                       initial={{ left: '-100%' }}
+                       animate={{ left: '100%' }}
+                       transition={{ 
+                          repeat: Infinity, 
+                          duration: 1.5,
+                          ease: "linear"
+                       }}
+                       className="absolute top-0 bottom-0 w-1/2 bg-gradient-to-r from-transparent via-primary to-transparent" 
+                    />
+                 </div>
+                 <p className="mt-6 text-[10px] font-black text-slate-400 tracking-[0.4em] uppercase">Build the Future</p>
              </motion.div>
           </div>
 

@@ -23,8 +23,14 @@ const Contact = () => {
     setSubmitStatus('idle');
 
     try {
-      // Mocking successful submission for demonstration
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      // Mocking successful submission and triggering mailto
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      const emailSubject = `New Contact Inquiry from ${formData.name}`;
+      const emailBody = `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`;
+      const mailtoUrl = `mailto:skyrovix@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      window.location.href = mailtoUrl;
+
       setSubmitStatus('success');
       setFormData({ name: '', email: '', message: '' });
     } catch (error) {
@@ -35,9 +41,9 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: <Mail size={24} />, title: 'Email', value: 'hariharanmahesh34@gmail.com', link: 'mailto:hariharanmahesh34@gmail.com' },
+    { icon: <Mail size={24} />, title: 'Email', value: 'skyrovix@gmail.com', link: 'mailto:skyrovix@gmail.com' },
     { icon: <Phone size={24} />, title: 'Phone', value: '+91 98765 43210', link: 'tel:+919876543210' },
-    { icon: <MapPin size={24} />, title: 'Location', value: 'Tamil Nadu, India', link: '#' },
+    { icon: <MapPin size={24} />, title: 'Location', value: 'North 3rd Street, Pudukkottai, Tamil Nadu, India', link: 'https://maps.google.com/?q=Pudukkottai+Tamil+Nadu+India' },
   ];
 
   const socialLinks = [
@@ -147,7 +153,7 @@ const Contact = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="hari@skweb.com"
+                  placeholder="hari@skyrovix.com"
                   required
                   className="w-full pl-16 pr-8 py-5 rounded-[1.5rem] bg-slate-50 border-2 border-slate-100 focus:border-primary/30 focus:bg-white text-slate-900 font-bold outline-none transition-all"
                 />
@@ -205,8 +211,6 @@ const Contact = () => {
               </motion.div>
             )}
           </form>
-          
-          <div className="absolute -bottom-10 -right-10 w-60 h-60 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
         </motion.div>
       </div>
     </section>

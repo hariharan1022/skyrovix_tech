@@ -203,21 +203,7 @@ const Hero = () => {
         </div>
       )}
 
-      {/* Static Subtle Decor for non-home routes */}
-      {!isHomePage && (
-        <div className="absolute top-0 left-0 w-full h-full z-[1]">
-          <motion.div
-            animate={{ scale: [1, 1.1, 1], opacity: [0.05, 0.08, 0.05] }}
-            transition={{ duration: 10, repeat: Infinity }}
-            className="absolute top-1/4 -left-20 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px]"
-          />
-          <motion.div
-            animate={{ scale: [1, 1.2, 1], opacity: [0.03, 0.06, 0.03] }}
-            transition={{ duration: 15, repeat: Infinity }}
-            className="absolute bottom-1/4 -right-20 w-[800px] h-[800px] bg-purple-500/20 rounded-full blur-[150px]"
-          />
-        </div>
-      )}
+
 
       <div className="max-w-7xl mx-auto w-full relative z-[10] flex flex-col items-center text-center">
         
@@ -241,9 +227,9 @@ const Hero = () => {
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           className="text-4xl sm:text-6xl md:text-8xl lg:text-[9.5rem] font-black font-outfit leading-[0.9] mb-8 md:mb-12 text-slate-900 tracking-tighter"
         >
-          SK <span className="text-gradient">WEB</span> <br />
-          <span className="relative inline-block text-[0.8em] md:text-[0.85em] lg:text-[0.9em]">
-             TECHNOLOGIES
+          SKYROVIX <br />
+          <span className="relative inline-block text-[0.6em] md:text-[0.65em] lg:text-[0.7em] text-gradient">
+             BUILD THE FUTURE
              <motion.div 
                initial={{ width: 0 }}
                animate={{ width: '100%' }}

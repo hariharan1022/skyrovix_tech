@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Terminal } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 const Navbar = () => {
@@ -37,14 +37,14 @@ const Navbar = () => {
         isScrolled ? "glass shadow-[0_20px_60px_rgba(0,0,0,0.05)] border-slate-100/50" : "bg-transparent border-transparent"
       )}>
         <Link to="/" className="group flex items-center gap-4">
-            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-slate-900 group-hover:bg-primary flex items-center justify-center shadow-xl transition-all duration-500 group-hover:rotate-12 group-hover:scale-110">
-              <Terminal className="text-white w-5 h-5 sm:w-6 sm:h-6" />
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl overflow-hidden shadow-xl transition-all duration-500 group-hover:rotate-12 group-hover:scale-110">
+              <img src="/logo.jpg" alt="Skyrovix Logo" className="w-full h-full object-cover" />
             </div>
-            <div className="flex flex-col">
-              <span className="text-lg sm:text-2xl font-black font-outfit tracking-tighter text-slate-900 uppercase">
-                SK <span className="text-primary italic">WEB</span>
+            <div className="flex flex-col font-outfit leading-none">
+              <span className="text-lg sm:text-2xl font-black tracking-tighter text-slate-900 uppercase">
+                SKYROVIX
               </span>
-              <span className="hidden sm:block text-[9px] font-black tracking-[0.3em] uppercase text-slate-400">TECHNOLOGIES</span>
+              <span className="hidden sm:block text-[9px] font-black tracking-[0.3em] uppercase text-slate-400 mt-1">BUILD THE FUTURE</span>
             </div>
         </Link>
 

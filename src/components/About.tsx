@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { GraduationCap, Mail, Award, Code2 } from 'lucide-react';
+import { GraduationCap, Mail, Award, Code2, Globe } from 'lucide-react';
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
 import founderImg from '../assets/img/team/founder.jpeg';
 
@@ -8,10 +8,6 @@ const skills = ['React.js', 'TypeScript', 'Node.js', 'UI/UX', 'Firebase', 'Tailw
 const About = () => {
   return (
     <section id="about" className="py-16 md:py-24 lg:py-32 px-4 sm:px-6 overflow-hidden bg-white relative">
-
-      {/* Ambient glow */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-100/30 rounded-full blur-[120px] pointer-events-none -z-10" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-100/20 rounded-full blur-[120px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto">
 
@@ -38,8 +34,6 @@ const About = () => {
             viewport={{ once: true }}
             className="w-full lg:w-1/2 relative"
           >
-            {/* Glow */}
-            <div className="absolute inset-0 bg-primary/15 blur-[130px] rounded-full -z-10 animate-pulse" />
 
             <div className="relative group">
               {/* Offset frame */}
@@ -97,15 +91,14 @@ const About = () => {
 
             {/* Italic quote */}
             <p className="text-slate-500 text-base md:text-xl leading-relaxed mb-6 font-bold italic border-l-4 border-primary pl-5">
-              "Bridging high-speed code with cinematic design — from the 2nd Year of B.Tech IT at Mount Zion College."
+              "Bridging high-speed code with cinematic design — from the 3rd Year of B.Tech IT at Mount Zion College."
             </p>
 
             {/* Description */}
             <p className="text-slate-600 text-sm md:text-base lg:text-lg leading-relaxed mb-8 font-medium">
               I founded{' '}
-              <span className="text-slate-900 font-black">SK Web Technologies</span>{' '}
-              to deliver world-class digital solutions. My focus is on high-performance React architectures,
-              premium UI/UX, and scalable backend ecosystems.
+              <span className="text-slate-900 font-black">Skyrovix</span>{' '}
+              to deliver world-class digital solutions. Alongside full stack engineering, I run successful e-commerce businesses across Etsy, eBay, Print on Demand, and our own custom-built platforms. My focus is on high-performance architectures, premium UI/UX, and scalable backend ecosystems.
             </p>
 
             {/* Skills chips */}
@@ -133,7 +126,7 @@ const About = () => {
                 </div>
                 <div>
                   <h4 className="font-black text-slate-900 text-xs sm:text-sm uppercase tracking-widest">Alma Mater</h4>
-                  <p className="text-xs font-bold text-slate-400 mt-0.5 leading-snug">2nd Year, B.Tech IT<br/>Mount Zion College</p>
+                  <p className="text-xs font-bold text-slate-400 mt-0.5 leading-snug">3rd Year, B.Tech IT<br/>Mount Zion College</p>
                 </div>
               </motion.div>
 
@@ -155,13 +148,16 @@ const About = () => {
             {/* Social links */}
             <div className="flex items-center gap-3">
               {[
-                { icon: <Mail size={18} />, link: 'mailto:hariharan@example.com', label: 'Email' },
+                { icon: <Mail size={18} />, link: 'mailto:skyrovix@gmail.com', label: 'Email' },
                 { icon: <FaLinkedin size={17} />, link: '#', label: 'LinkedIn' },
-                { icon: <FaGithub size={17} />, link: '#', label: 'GitHub' },
+                { icon: <FaGithub size={17} />, link: 'https://github.com/hariharan1022', label: 'GitHub' },
+                { icon: <Globe size={17} />, link: 'https://hariharan1022.github.io/hariharan_portfolio/', label: 'Portfolio' },
               ].map((social, i) => (
                 <a
                   key={i}
                   href={social.link}
+                  target={social.link.startsWith('http') ? '_blank' : undefined}
+                  rel={social.link.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={social.label}
                   className="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 hover:bg-slate-900 hover:text-white hover:border-slate-900 hover:-translate-y-1 transition-all duration-300 shadow-sm"
                 >

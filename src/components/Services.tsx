@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FaGlobe, FaDesktop, FaServer, FaMobileAlt, FaLayerGroup, FaPalette, FaCloud } from 'react-icons/fa';
+import { FaGlobe, FaDesktop, FaServer, FaMobileAlt, FaLayerGroup, FaPalette, FaCloud, FaShoppingCart, FaStore } from 'react-icons/fa';
 
 const services = [
   {
@@ -7,6 +7,12 @@ const services = [
     title: 'Web Development',
     description: 'High-performance, scalable web applications built with React and Node.',
     color: 'bg-blue-600',
+  },
+  {
+    icon: <FaShoppingCart size={32} />,
+    title: 'E-Commerce Solutions',
+    description: 'End-to-end online stores on Etsy, eBay, Print on Demand, and custom-built platforms.',
+    color: 'bg-rose-600',
   },
   {
     icon: <FaDesktop size={32} />,
@@ -25,6 +31,12 @@ const services = [
     title: 'Responsive Design',
     description: 'Ensuring your vision looks perfect on every device, from mobile to desktop.',
     color: 'bg-cyan-600',
+  },
+  {
+    icon: <FaStore size={32} />,
+    title: 'Print on Demand',
+    description: 'Custom product storefronts with automated fulfillment across global marketplaces.',
+    color: 'bg-teal-600',
   },
   {
     icon: <FaLayerGroup size={32} />,

@@ -11,7 +11,7 @@ const testimonials = [
   {
     name: 'Michael Chen',
     role: 'Founder, CloudStream',
-    content: "The SK Brothers team transformed our vision into a stunning reality. Highly professional and technically proficient.",
+    content: "The Skyrovix team transformed our vision into a stunning reality. Highly professional and technically proficient.",
     rating: 5,
   },
   {
@@ -25,9 +25,6 @@ const testimonials = [
 const Testimonials = () => {
   return (
     <section id="testimonials" className="py-32 px-6 bg-white relative overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-primary/5 rounded-full blur-[120px] -z-10" />
-
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-24">
           <motion.div

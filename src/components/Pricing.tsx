@@ -56,9 +56,6 @@ const plans = [
 const Pricing = () => {
   return (
     <section id="pricing" className="py-14 md:py-24 lg:py-32 px-4 sm:px-6 relative overflow-hidden bg-white">
-      {/* Background Decor */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-blue-500/5 rounded-full blur-[120px] -z-10" />
-
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12 md:mb-20 lg:mb-24">
           <motion.div

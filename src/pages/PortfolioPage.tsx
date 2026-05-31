@@ -80,8 +80,6 @@ const PortfolioPage = () => {
       {/* ══ HERO SECTION ══ */}
       <section className="relative pt-32 pb-20 px-4 sm:px-6 overflow-hidden bg-white">
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none -z-10">
-          <div className="absolute -top-40 -left-40 w-[800px] h-[800px] bg-blue-50/40 rounded-full blur-[140px]" />
-          <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-purple-50/40 rounded-full blur-[120px]" />
           <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:48px_48px] opacity-40" />
         </div>
 

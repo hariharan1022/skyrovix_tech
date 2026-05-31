@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Code2, Heart, ArrowUp } from 'lucide-react';
+import { Heart, ArrowUp } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
 
 const Footer = () => {
@@ -22,14 +22,14 @@ const Footer = () => {
         {/* FIRST SECTION: Brand Identity */}
         <div className="flex flex-col items-center text-center w-full mb-16 border-b border-slate-100 pb-16">
           <Link to="/" className="flex flex-col items-center gap-4 mb-6 group">
-             <div className="w-14 h-14 rounded-[1.5rem] bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center shadow-2xl shadow-blue-500/30 group-hover:rotate-12 transition-transform duration-500">
-                <Code2 className="text-white w-8 h-8" />
+             <div className="w-14 h-14 rounded-[1.5rem] overflow-hidden shadow-2xl shadow-purple-500/20 group-hover:rotate-12 transition-transform duration-500">
+                <img src="/logo.jpg" alt="Skyrovix Logo" className="w-full h-full object-cover" />
              </div>
              <div className="flex flex-col leading-none">
               <span className="text-2xl font-black font-outfit tracking-tighter text-slate-900 uppercase">
-                  SK <span className="text-primary">WEB</span>
+                  SKYROVIX
               </span>
-              <span className="text-[9px] font-black tracking-[0.4em] uppercase text-slate-400 mt-2">TECHNOLOGIES</span>
+              <span className="text-[9px] font-black tracking-[0.4em] uppercase text-slate-400 mt-2">BUILD THE FUTURE</span>
             </div>
           </Link>
           <p className="text-slate-500 text-sm leading-relaxed max-w-lg mb-8 font-medium">
@@ -84,7 +84,7 @@ const Footer = () => {
         {/* THIRD SECTION: Copyright & Button */}
         <div className="pt-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-6">
           <p className="text-slate-400 font-bold text-[10px] md:text-xs flex items-center gap-2">
-            © 2026 SK WEB TECHNOLOGIES. Crafted with <Heart size={14} className="text-red-500 animate-pulse fill-red-500" /> by <span className="text-slate-900">Hariharan S</span>.
+            © 2026 SKYROVIX. Crafted with <Heart size={14} className="text-red-500 animate-pulse fill-red-500" /> by <span className="text-slate-900">Hariharan S</span>.
           </p>
           
           <button 

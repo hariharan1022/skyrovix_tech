@@ -37,9 +37,6 @@ const allProjects = [...projects, ...projects, ...projects];
 const Portfolio = () => {
   return (
     <section id="portfolio" className="py-24 bg-white relative overflow-hidden">
-      {/* Dynamic Background Blur */}
-      <div className="absolute bottom-0 left-0 w-1/3 h-1/2 bg-blue-500/5 rounded-full blur-[120px] -z-10" />
-
       <div className="max-w-7xl mx-auto px-6 mb-20 text-center lg:text-left">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -75,7 +72,7 @@ const Portfolio = () => {
             <motion.div
               key={index}
               whileHover={{ y: -15 }}
-              className="inline-block w-[450px] md:w-[600px] shrink-0 glass-card p-0 rounded-[4rem] overflow-hidden border-slate-100 bg-white group/card relative shadow-2xl shadow-slate-200"
+              className="inline-block w-[285px] sm:w-[450px] md:w-[600px] shrink-0 glass-card p-0 rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden border-slate-100 bg-white group/card relative shadow-2xl shadow-slate-200"
             >
               <div className="relative aspect-[16/9] overflow-hidden">
                 <img

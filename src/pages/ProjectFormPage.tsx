@@ -54,7 +54,7 @@ const ProjectFormPage = () => {
     
     // Construct Message for WhatsApp and Email
     const message = `
-*New Project Inquiry - SK Web Technologies*
+*New Project Inquiry - Skyrovix*
 
 *Name:* ${formData.name}
 *Business Name:* ${formData.businessName || 'NA'}
@@ -77,7 +77,7 @@ const ProjectFormPage = () => {
 
     // 2. Email Submission (mailto for now, or could use an API)
     const emailSubject = `New Project Inquiry from ${formData.name}`;
-    const mailtoUrl = `mailto:hariharanmahesh34@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(message)}`;
+    const mailtoUrl = `mailto:skyrovix@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(message)}`;
     window.location.href = mailtoUrl;
 
     setStep(5); // Success state
@@ -88,10 +88,6 @@ const ProjectFormPage = () => {
 
   return (
     <div className="min-h-screen pt-32 pb-20 px-6 bg-slate-50 relative overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] -z-10" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[120px] -z-10" />
-
       <div className="max-w-4xl mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -169,7 +165,7 @@ const ProjectFormPage = () => {
                         name="businessName"
                         value={formData.businessName}
                         onChange={handleChange}
-                        placeholder="SK Web Technologies"
+                        placeholder="Skyrovix"
                         className="w-full pl-16 pr-8 py-5 rounded-2xl bg-slate-50 border-2 border-slate-100 focus:border-primary/20 focus:bg-white text-slate-900 font-bold outline-none transition-all"
                       />
                     </div>

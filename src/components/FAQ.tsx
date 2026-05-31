@@ -6,7 +6,7 @@ import { cn } from '../lib/utils';
 
 const faqs = [
   {
-    question: "Why should I choose SK WEB TECHNOLOGIES?",
+    question: "Why should I choose SKYROVIX?",
     answer: "We are a dedicated team of elite developers and designers. Our biggest advantage is our relentless motivation: we work tirelessly on your project until you are 100% satisfied. No middlemen, direct communication, and maximum dedication to your success."
   },
   {
