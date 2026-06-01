@@ -89,8 +89,6 @@ const Team = () => {
 
       {/* Subtle background */}
       <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:40px_40px] opacity-40 pointer-events-none" />
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/30 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-100/30 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
 
@@ -143,12 +141,6 @@ const Team = () => {
               >
                 {/* ── PHOTO SIDE ── always on top on mobile via order-first */}
                 <div className={`w-full lg:w-1/2 relative order-first ${!isEven ? 'lg:order-last' : 'lg:order-first'}`}>
-                  {/* Ambient glow */}
-                  <div
-                    className="absolute inset-0 rounded-[4rem] blur-[120px] -z-10 animate-pulse"
-                    style={{ background: member.glowColor }}
-                  />
-
                   <div className="relative group">
                     {/* Offset border frame (same as founder) */}
                     <div

@@ -28,18 +28,6 @@ const LoadingPreloader = () => {
                  className="w-28 h-28 rounded-[2rem] overflow-hidden shadow-2xl shadow-purple-500/20 mb-10 relative"
               >
                  <img src="/logo.jpg" alt="Skyrovix Logo" className="w-full h-full object-cover" />
-                 <motion.div 
-                    animate={{ 
-                       x: ['-200%', '200%'],
-                       rotate: [0, 45]
-                    }}
-                    transition={{ 
-                       repeat: Infinity, 
-                       duration: 1.5,
-                       ease: "linear" 
-                    }}
-                    className="absolute inset-0 bg-white/30 blur shadow-lg" 
-                 />
               </motion.div>
 
               <motion.div
