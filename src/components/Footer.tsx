@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Heart, ArrowUp } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import { LOGO_URL } from '../constants';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -23,7 +24,7 @@ const Footer = () => {
         <div className="flex flex-col items-center text-center w-full mb-16 border-b border-slate-100 pb-16">
           <Link to="/" className="flex flex-col items-center gap-4 mb-6 group">
              <div className="w-14 h-14 rounded-[1.5rem] overflow-hidden shadow-2xl shadow-purple-500/20 group-hover:rotate-12 transition-transform duration-500">
-                <img src="/logo.jpg" alt="Skyrovix Logo" className="w-full h-full object-cover" />
+                <img src={LOGO_URL} alt="Skyrovix Logo" className="w-full h-full object-cover" />
              </div>
              <div className="flex flex-col leading-none">
               <span className="text-2xl font-black font-outfit tracking-tighter text-slate-900 uppercase">

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { LOGO_URL } from '../constants';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -38,7 +39,7 @@ const Navbar = () => {
       )}>
         <Link to="/" className="group flex items-center gap-4">
             <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl overflow-hidden shadow-xl transition-all duration-500 group-hover:rotate-12 group-hover:scale-110">
-              <img src="/logo.jpg" alt="Skyrovix Logo" className="w-full h-full object-cover" />
+              <img src={LOGO_URL} alt="Skyrovix Logo" className="w-full h-full object-cover" />
             </div>
             <div className="flex flex-col font-outfit leading-none">
               <span className="text-lg sm:text-2xl font-black tracking-tighter text-slate-900 uppercase">

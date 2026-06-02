@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { LOGO_URL } from '../constants';
 
 const LoadingPreloader = () => {
   const [loading, setLoading] = useState(true);
@@ -27,7 +28,7 @@ const LoadingPreloader = () => {
                  transition={{ duration: 0.5, delay: 0.2 }}
                  className="w-28 h-28 rounded-[2rem] overflow-hidden shadow-2xl shadow-purple-500/20 mb-10 relative"
               >
-                 <img src="/logo.jpg" alt="Skyrovix Logo" className="w-full h-full object-cover" />
+                 <img src={LOGO_URL} alt="Skyrovix Logo" className="w-full h-full object-cover" />
               </motion.div>
 
               <motion.div
