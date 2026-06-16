@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Services from '../components/Services';
+import Internship from '../components/Internship';
 
 /* ─── SERVICE DATA ─────────────────────────────────────── */
 const fullServices = [
@@ -340,6 +341,9 @@ const ServicesPage = () => {
           </div>
         </div>
       </section>
+
+      {/* ══ INTERNSHIP DOMAINS ════════════════════════════ */}
+      <Internship />
 
       {/* ══ TECH STACK ═══════════════════════════════════ */}
       <section className="py-16 md:py-24 px-4 sm:px-6 bg-slate-50 relative overflow-hidden">

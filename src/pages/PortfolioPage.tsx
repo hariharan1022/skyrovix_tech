@@ -133,8 +133,7 @@ const PortfolioPage = () => {
             ))}
           </motion.div>
           {/* Depth Fades */}
-          <div className="absolute inset-y-0 left-0 w-24 md:w-60 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-24 md:w-60 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+
         </div>
 
         {/* Row 2: Left to Right */}
@@ -155,8 +154,7 @@ const PortfolioPage = () => {
             ))}
           </motion.div>
           {/* Depth Fades */}
-          <div className="absolute inset-y-0 left-0 w-24 md:w-60 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-24 md:w-60 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+
         </div>
       </section>
 
