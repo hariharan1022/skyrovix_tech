@@ -11,7 +11,7 @@ const Hero = () => {
   ];
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-white pt-32 pb-20">
+    <section className="relative min-h-screen w-full overflow-hidden bg-white pt-20 pb-20">
       {/* Animated background gradient */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-br from-white via-blue-50/30 to-white" />
@@ -29,7 +29,7 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center min-h-[550px] lg:min-h-[600px]">
           {/* Left Column - Text */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -98,52 +98,58 @@ const Hero = () => {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative h-96 lg:h-full hidden lg:block"
+            className="relative hidden lg:block"
           >
             {/* Decorative Cards Stack */}
-            <div className="relative h-full flex items-center justify-center">
-              {/* Card 1 - Blue */}
-              <motion.div
-                animate={{ y: [0, -20, 0], rotate: [-5, 0, -5] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute w-64 h-80 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl shadow-2xl p-8 text-white"
-              >
-                <div className="flex flex-col h-full justify-between">
-                  <div>
-                    <Code2 size={32} />
-                    <h3 className="text-2xl font-black mt-4">Modern Stack</h3>
-                  </div>
-                  <p className="text-sm opacity-90">Latest technologies & frameworks</p>
-                </div>
-              </motion.div>
-
-              {/* Card 2 - Purple */}
-              <motion.div
-                animate={{ y: [0, 20, 0], rotate: [5, 0, 5] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
-                className="absolute w-64 h-80 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl shadow-2xl p-8 text-white transform translate-x-20 translate-y-12"
-              >
-                <div className="flex flex-col h-full justify-between">
-                  <div>
-                    <Zap size={32} />
-                    <h3 className="text-2xl font-black mt-4">High Performance</h3>
-                  </div>
-                  <p className="text-sm opacity-90">Lightning-fast & optimized</p>
-                </div>
-              </motion.div>
-
-              {/* Card 3 - Indigo */}
+            <div className="relative w-full h-full flex items-center justify-center">
+              {/* Card 1 - Blue - Top */}
               <motion.div
                 animate={{ y: [0, -15, 0], rotate: [-3, 0, -3] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-                className="absolute w-64 h-80 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl shadow-2xl p-8 text-white transform -translate-x-20 translate-y-12"
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute w-72 rounded-3xl shadow-2xl p-8 text-white bg-gradient-to-br from-blue-500 to-blue-600 border border-blue-400/30"
               >
-                <div className="flex flex-col h-full justify-between">
-                  <div>
-                    <Users size={32} />
-                    <h3 className="text-2xl font-black mt-4">Expert Team</h3>
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center">
+                    <Code2 size={28} />
                   </div>
-                  <p className="text-sm opacity-90">Dedicated professionals</p>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-black">Modern Stack</h3>
+                    <p className="text-sm opacity-80 mt-1">Latest technologies</p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Card 2 - Purple - Middle */}
+              <motion.div
+                animate={{ y: [0, 20, 0], rotate: [5, 0, 5] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+                className="absolute w-72 rounded-3xl shadow-2xl p-8 text-white bg-gradient-to-br from-purple-500 to-purple-600 border border-purple-400/30 translate-y-24 translate-x-32"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center">
+                    <Zap size={28} />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-black">High Performance</h3>
+                    <p className="text-sm opacity-80 mt-1">Lightning-fast</p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Card 3 - Indigo - Bottom */}
+              <motion.div
+                animate={{ y: [0, -10, 0], rotate: [-2, 0, -2] }}
+                transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+                className="absolute w-72 rounded-3xl shadow-2xl p-8 text-white bg-gradient-to-br from-indigo-500 to-indigo-600 border border-indigo-400/30 -translate-y-24 -translate-x-32"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center">
+                    <Users size={28} />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-black">Expert Team</h3>
+                    <p className="text-sm opacity-80 mt-1">Professionals</p>
+                  </div>
                 </div>
               </motion.div>
             </div>
