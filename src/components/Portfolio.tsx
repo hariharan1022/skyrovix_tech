@@ -36,21 +36,21 @@ const allProjects = [...projects, ...projects, ...projects];
 
 const Portfolio = () => {
   return (
-    <section id="portfolio" className="py-24 bg-gradient-to-b from-slate-900/30 to-slate-900/50 relative overflow-hidden">
+    <section id="portfolio" className="py-24 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 mb-20 text-center lg:text-left">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-slate-800/50 border border-orange-600/30 text-[10px] font-black uppercase tracking-[0.3em] text-orange-400 mb-6"
+          className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-black uppercase tracking-[0.3em] text-blue-600 mb-6"
         >
-          <Sparkles size={14} className="text-orange-500" />
+          <Sparkles size={14} className="text-blue-600" />
           <span>Showcase Portfolio</span>
         </motion.div>
-        <h2 className="text-5xl md:text-7xl font-black font-outfit text-slate-100 mb-6 leading-tight">
+        <h2 className="text-5xl md:text-7xl font-black font-outfit text-slate-900 mb-6 leading-tight">
           Our Latest <span className="text-gradient">Innovations</span>
         </h2>
-        <p className="text-xl text-slate-400 max-w-2xl font-medium">
+        <p className="text-xl text-slate-600 max-w-2xl font-medium">
           A collection of digital products meticulously crafted to define the next generation of performance and aesthetics.
         </p>
       </div>
@@ -72,7 +72,7 @@ const Portfolio = () => {
             <motion.div
               key={index}
               whileHover={{ y: -15 }}
-              className="inline-block w-[285px] sm:w-[450px] md:w-[600px] shrink-0 glass-card p-0 rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden border-slate-700/50 bg-slate-800/30 group/card relative shadow-2xl shadow-slate-900/50 hover:border-orange-500/40"
+              className="inline-block w-[285px] sm:w-[450px] md:w-[600px] shrink-0 glass-card p-0 rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden border-slate-100 bg-white/60 group/card relative shadow-lg hover:shadow-xl hover:border-blue-200"
             >
               <div className="relative aspect-[16/9] overflow-hidden">
                 <img
@@ -82,12 +82,12 @@ const Portfolio = () => {
                 />
                 
                 {/* Actions Overlay */}
-                <div className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-md">
+                <div className="absolute inset-0 bg-slate-900/50 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-sm">
                    <div className="flex gap-6">
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer" className="w-16 h-16 rounded-3xl bg-orange-600 text-white flex items-center justify-center hover:bg-orange-500 transition-all transform hover:scale-110 shadow-2xl shadow-orange-600/50">
+                      <a href={project.demo} target="_blank" rel="noopener noreferrer" className="w-16 h-16 rounded-3xl bg-blue-600 text-white flex items-center justify-center hover:bg-blue-500 transition-all transform hover:scale-110 shadow-lg">
                          <ExternalLink size={28} />
                       </a>
-                      <a href={project.github} className="w-16 h-16 rounded-3xl border-2 border-cyan-400/50 text-cyan-400 flex items-center justify-center hover:bg-cyan-400 hover:text-slate-900 transition-all transform hover:scale-110 backdrop-blur-md">
+                      <a href={project.github} className="w-16 h-16 rounded-3xl border-2 border-white/60 text-white flex items-center justify-center hover:bg-white hover:text-blue-600 transition-all transform hover:scale-110">
                          <FaGithub size={28} />
                       </a>
                    </div>
@@ -96,12 +96,12 @@ const Portfolio = () => {
 
               <div className="p-10 justify-between flex items-end">
                 <div>
-                   <span className="text-orange-400 text-[10px] font-black tracking-widest uppercase mb-3 block">{project.category}</span>
-                   <h3 className="text-3xl font-black font-outfit text-slate-100 whitespace-normal line-clamp-1">{project.title}</h3>
+                   <span className="text-blue-600 text-[10px] font-black tracking-widest uppercase mb-3 block">{project.category}</span>
+                   <h3 className="text-3xl font-black font-outfit text-slate-900 whitespace-normal line-clamp-1">{project.title}</h3>
                 </div>
                 <div className="flex gap-2 mb-1">
                    {project.tech.map((t) => (
-                      <div key={t} className="w-2 h-2 rounded-full bg-orange-600/60" />
+                      <div key={t} className="w-2 h-2 rounded-full bg-blue-600/60" />
                    ))}
                 </div>
               </div>
@@ -110,8 +110,8 @@ const Portfolio = () => {
         </motion.div>
 
         {/* Gradient fades */}
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-900/80 to-transparent pointer-events-none z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-900/80 to-transparent pointer-events-none z-10" />
+        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-white/80 to-transparent pointer-events-none z-10" />
+        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-white/80 to-transparent pointer-events-none z-10" />
       </div>
     </section>
   );

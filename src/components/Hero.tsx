@@ -6,88 +6,88 @@ import { SiTailwindcss, SiMongodb, SiNextdotjs, SiExpress } from 'react-icons/si
 
 const Hero = () => {
   return (
-    <section className="relative min-h-[80vh] flex items-center justify-center pt-8 pb-8 px-4 sm:px-6 overflow-hidden bg-[#0a0e27]">
-      {/* Gradient background elements */}
-      <div className="absolute inset-0 bg-gradient-to-br from-orange-600/5 via-transparent to-blue-600/5 z-0" />
+    <section className="relative min-h-[90vh] flex items-center justify-center pt-20 pb-12 px-4 sm:px-6 overflow-hidden bg-white">
+      {/* Premium gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white to-purple-50/30 z-0" />
       <motion.div 
-        className="absolute top-1/4 -right-1/3 w-[800px] h-[800px] rounded-full bg-orange-600/10 blur-3xl"
-        animate={{ y: [0, 30, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-1/4 -right-1/4 w-[800px] h-[800px] rounded-full bg-blue-200/30 blur-3xl"
+        animate={{ y: [0, 40, 0] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div 
-        className="absolute -bottom-1/4 -left-1/4 w-[600px] h-[600px] rounded-full bg-cyan-500/5 blur-3xl"
-        animate={{ y: [0, -30, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -bottom-1/3 -left-1/4 w-[600px] h-[600px] rounded-full bg-purple-200/20 blur-3xl"
+        animate={{ y: [0, -40, 0] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
 
       {/* Floating tech logo icons */}
       <motion.div
         animate={{ y: [0, -30, 0], x: [0, 10, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-16 left-[8%] text-orange-500 pointer-events-none"
+        className="absolute top-16 left-[8%] text-[#E34F26] pointer-events-none"
       >
         <FaHtml5 size={28} />
       </motion.div>
       <motion.div
         animate={{ y: [0, 25, 0], x: [0, -10, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-24 right-[12%] text-cyan-400 pointer-events-none"
+        className="absolute top-24 right-[12%] text-[#1572B6] pointer-events-none"
       >
         <FaCss3Alt size={28} />
       </motion.div>
       <motion.div
         animate={{ y: [0, -20, 0], x: [0, -15, 0] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[30%] left-[5%] text-yellow-400 pointer-events-none"
+        className="absolute top-[30%] left-[5%] text-[#F7DF1E] pointer-events-none"
       >
         <FaJs size={28} />
       </motion.div>
       <motion.div
         animate={{ y: [0, 20, 0], rotate: [0, 360] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[40%] right-[6%] text-cyan-500 pointer-events-none"
+        className="absolute top-[40%] right-[6%] text-[#61DAFB] pointer-events-none"
       >
         <FaReact size={30} />
       </motion.div>
       <motion.div
         animate={{ y: [0, -25, 0], x: [0, 10, 0] }}
         transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[55%] left-[10%] text-cyan-400 pointer-events-none"
+        className="absolute top-[55%] left-[10%] text-[#06B6D4] pointer-events-none"
       >
         <SiTailwindcss size={26} />
       </motion.div>
       <motion.div
         animate={{ y: [0, 30, 0], x: [0, -8, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[60%] right-[8%] text-emerald-400 pointer-events-none"
+        className="absolute top-[60%] right-[8%] text-[#47A248] pointer-events-none"
       >
         <SiMongodb size={26} />
       </motion.div>
       <motion.div
         animate={{ y: [0, -15, 0], x: [0, 12, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[18%] left-[20%] text-slate-300 pointer-events-none"
+        className="absolute top-[18%] left-[20%] text-black pointer-events-none"
       >
         <SiNextdotjs size={28} />
       </motion.div>
       <motion.div
         animate={{ y: [0, 18, 0], x: [0, -12, 0] }}
         transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[25%] right-[22%] text-slate-400 pointer-events-none"
+        className="absolute top-[25%] right-[22%] text-black pointer-events-none"
       >
         <SiExpress size={26} />
       </motion.div>
       <motion.div
         animate={{ y: [0, -22, 0], x: [0, -10, 0] }}
         transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[70%] left-[6%] text-blue-400 pointer-events-none"
+        className="absolute top-[70%] left-[6%] text-[#3776AB] pointer-events-none"
       >
         <FaPython size={28} />
       </motion.div>
       <motion.div
         animate={{ y: [0, 24, 0], x: [0, 14, 0] }}
         transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[75%] right-[5%] text-orange-400 pointer-events-none"
+        className="absolute top-[75%] right-[5%] text-[#ED8B00] pointer-events-none"
       >
         <FaJava size={28} />
       </motion.div>
@@ -101,33 +101,33 @@ const Hero = () => {
            transition={{ duration: 0.8 }}
            className="mb-8"
         >
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-900/50 border border-orange-600/40 text-[9px] font-black text-orange-400 shadow-xl shadow-orange-600/20 uppercase tracking-[0.4em]">
-            <Sparkles size={14} className="text-orange-500 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-blue-50 border border-blue-200 text-[9px] font-black text-blue-600 shadow-lg shadow-blue-100 uppercase tracking-[0.4em]">
+            <Sparkles size={14} className="text-blue-600 animate-pulse" />
             <span>Premium Web Development</span>
           </div>
         </motion.div>
         
-        {/* Iconic Heading */}
+        {/* Iconic Heading - Enhanced */}
         <motion.h1 
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black font-outfit leading-[0.9] mb-6 md:mb-8 text-slate-100 tracking-tighter"
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black font-outfit leading-[0.95] mb-6 md:mb-8 text-slate-900 tracking-tighter"
         >
-          SKYROVIX <br />
-          <span className="relative inline-block text-[0.6em] md:text-[0.65em] lg:text-[0.7em] text-gradient">
-             BUILD THE FUTURE
+          Build Elite <br />
+          <span className="relative inline-block text-gradient">
+             Digital Products
           </span>
         </motion.h1>
         
-        {/* Value Prop */}
+        {/* Value Prop - Enhanced */}
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.8 }}
-          className="max-w-3xl text-sm sm:text-lg md:text-2xl text-slate-400 mb-8 md:mb-10 leading-relaxed font-medium px-2"
+          className="max-w-3xl text-sm sm:text-lg md:text-xl text-slate-600 mb-10 md:mb-12 leading-relaxed font-medium px-2"
         >
-          We craft elite digital products that <span className="text-cyan-400 font-black italic">convert vision into reality</span> through cinematic design and world-class engineering.
+          We architect high-performance digital experiences through <span className="text-blue-700 font-black">cinematic design</span> and <span className="text-purple-700 font-black">world-class engineering</span>. From concept to launch, we transform visionary ideas into market-leading products.
         </motion.p>
         
         {/* High-Performance CTAs */}
@@ -152,41 +152,41 @@ const Hero = () => {
           transition={{ delay: 1.1, duration: 0.9 }}
           className="w-full max-w-5xl pt-4"
         >
-          <p className="text-center text-[8px] font-black uppercase tracking-[0.35em] text-slate-500 mb-6">
-            Growing · Innovating · Delivering
+          <p className="text-center text-[8px] font-black uppercase tracking-[0.35em] text-slate-400 mb-8">
+            Trusted by Startups · Scale-ups · Enterprises
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: "linear-gradient(135deg,rgba(255,107,53,0.1),rgba(255,107,53,0.05))", boxShadow: "0 8px 24px rgba(255,107,53,0.1)" }}>
-                <Zap size={18} className="text-orange-500" />
+            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-blue-50/50 border border-blue-100/50">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-blue-100 to-blue-50 shadow-md">
+                <Zap size={20} className="text-blue-600" />
               </div>
-              <h4 className="text-2xl md:text-3xl font-black font-outfit text-slate-100 leading-none">3+</h4>
-              <p className="text-[9px] font-black text-orange-400 uppercase tracking-widest text-center">Projects Live</p>
-              <p className="text-[8px] font-semibold text-slate-500 text-center leading-tight">Real clients, real results</p>
+              <h4 className="text-3xl md:text-4xl font-black font-outfit text-slate-900 leading-none">20+</h4>
+              <p className="text-[9px] font-black text-blue-600 uppercase tracking-widest text-center">Projects Done</p>
+              <p className="text-[8px] font-medium text-slate-600 text-center leading-tight">Real impact, measurable results</p>
             </motion.div>
-            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: "linear-gradient(135deg,rgba(34,197,94,0.1),rgba(34,197,94,0.05))", boxShadow: "0 8px 24px rgba(34,197,94,0.1)" }}>
-                <Shield size={18} className="text-emerald-400" />
+            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-purple-50/50 border border-purple-100/50">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-purple-100 to-purple-50 shadow-md">
+                <Shield size={20} className="text-purple-600" />
               </div>
-              <h4 className="text-2xl md:text-3xl font-black font-outfit text-slate-100 leading-none">100%</h4>
-              <p className="text-[9px] font-black text-emerald-400 uppercase tracking-widest text-center">Client Happy</p>
-              <p className="text-[8px] font-semibold text-slate-500 text-center leading-tight">Every delivery, on time</p>
+              <h4 className="text-3xl md:text-4xl font-black font-outfit text-slate-900 leading-none">100%</h4>
+              <p className="text-[9px] font-black text-purple-600 uppercase tracking-widest text-center">Satisfaction</p>
+              <p className="text-[8px] font-medium text-slate-600 text-center leading-tight">On-time delivery, every time</p>
             </motion.div>
-            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: "linear-gradient(135deg,rgba(0,212,255,0.1),rgba(0,212,255,0.05))", boxShadow: "0 8px 24px rgba(0,212,255,0.1)" }}>
-                <Terminal size={18} className="text-cyan-400" />
+            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100/50">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-indigo-100 to-indigo-50 shadow-md">
+                <Terminal size={20} className="text-indigo-600" />
               </div>
-              <h4 className="text-2xl md:text-3xl font-black font-outfit text-slate-100 leading-none">5+</h4>
-              <p className="text-[9px] font-black text-cyan-400 uppercase tracking-widest text-center">Tech Stacks</p>
-              <p className="text-[8px] font-semibold text-slate-500 text-center leading-tight">React · Node · Next & more</p>
+              <h4 className="text-3xl md:text-4xl font-black font-outfit text-slate-900 leading-none">10+</h4>
+              <p className="text-[9px] font-black text-indigo-600 uppercase tracking-widest text-center">Tech Stacks</p>
+              <p className="text-[8px] font-medium text-slate-600 text-center leading-tight">Modern & scalable solutions</p>
             </motion.div>
-            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: "linear-gradient(135deg,rgba(139,92,246,0.1),rgba(139,92,246,0.05))", boxShadow: "0 8px 24px rgba(139,92,246,0.1)" }}>
-                <Sparkles size={18} className="text-purple-400" />
+            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-pink-50/50 border border-pink-100/50">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-pink-100 to-pink-50 shadow-md">
+                <Sparkles size={20} className="text-pink-600" />
               </div>
-              <h4 className="text-2xl md:text-3xl font-black font-outfit text-slate-100 leading-none">∞</h4>
-              <p className="text-[9px] font-black text-purple-400 uppercase tracking-widest text-center">Ambition</p>
-              <p className="text-[8px] font-semibold text-slate-500 text-center leading-tight">Growing every single day</p>
+              <h4 className="text-3xl md:text-4xl font-black font-outfit text-slate-900 leading-none">5y+</h4>
+              <p className="text-[9px] font-black text-pink-600 uppercase tracking-widest text-center">Experience</p>
+              <p className="text-[8px] font-medium text-slate-600 text-center leading-tight">Proven track record</p>
             </motion.div>
           </div>
         </motion.div>
