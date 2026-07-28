@@ -7,7 +7,6 @@ import ServicesPage from './pages/ServicesPage';
 import PortfolioPage from './pages/PortfolioPage';
 import ContactPage from './pages/ContactPage';
 import ProjectFormPage from './pages/ProjectFormPage';
-import InternshipPage from './pages/InternshipPage';
 
 const AppContent = () => {
   const location = useLocation();
@@ -22,7 +21,6 @@ const AppContent = () => {
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/get-started" element={<ProjectFormPage />} />
-          <Route path="/internship" element={<InternshipPage />} />
         </Routes>
       </AnimatePresence>
     </MainLayout>

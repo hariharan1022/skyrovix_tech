@@ -37,7 +37,13 @@ const allTech = [...techItems, ...techItems, ...techItems];
 
 const TechStack = () => {
   return (
-    <section className="py-12 bg-slate-50/50 relative overflow-hidden border-y border-slate-100">
+    <section className="py-16 bg-gradient-to-r from-slate-50 to-blue-50 relative overflow-hidden border-y border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+        <h3 className="text-center text-2xl font-black text-slate-900">
+          Powered by <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Latest Technologies</span>
+        </h3>
+      </div>
+
       {/* Marquee: Left to Right */}
       <div className="relative flex overflow-hidden">
         <motion.div 

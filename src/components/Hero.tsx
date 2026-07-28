@@ -1,193 +1,182 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Zap, Shield, Sparkles, Terminal } from 'lucide-react';
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaPython, FaJava } from 'react-icons/fa';
-import { SiTailwindcss, SiMongodb, SiNextdotjs, SiExpress } from 'react-icons/si';
+import { ArrowRight, Sparkles, Code2, Zap, Users, TrendingUp } from 'lucide-react';
 
 const Hero = () => {
+  const stats = [
+    { icon: Code2, label: 'Projects Delivered', value: '50+', color: 'from-blue-100 to-blue-50', textColor: 'text-blue-600' },
+    { icon: Users, label: 'Happy Clients', value: '100%', color: 'from-purple-100 to-purple-50', textColor: 'text-purple-600' },
+    { icon: TrendingUp, label: 'Success Rate', value: '98%', color: 'from-indigo-100 to-indigo-50', textColor: 'text-indigo-600' },
+    { icon: Zap, label: 'Years Experience', value: '5+', color: 'from-pink-100 to-pink-50', textColor: 'text-pink-600' },
+  ];
+
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-20 pb-12 px-4 sm:px-6 overflow-hidden bg-white">
-      {/* Premium gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white to-purple-50/30 z-0" />
-      <motion.div 
-        className="absolute top-1/4 -right-1/4 w-[800px] h-[800px] rounded-full bg-blue-200/30 blur-3xl"
-        animate={{ y: [0, 40, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div 
-        className="absolute -bottom-1/3 -left-1/4 w-[600px] h-[600px] rounded-full bg-purple-200/20 blur-3xl"
-        animate={{ y: [0, -40, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      {/* Floating tech logo icons */}
-      <motion.div
-        animate={{ y: [0, -30, 0], x: [0, 10, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-16 left-[8%] text-[#E34F26] pointer-events-none"
-      >
-        <FaHtml5 size={28} />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, 25, 0], x: [0, -10, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-24 right-[12%] text-[#1572B6] pointer-events-none"
-      >
-        <FaCss3Alt size={28} />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -20, 0], x: [0, -15, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[30%] left-[5%] text-[#F7DF1E] pointer-events-none"
-      >
-        <FaJs size={28} />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, 20, 0], rotate: [0, 360] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[40%] right-[6%] text-[#61DAFB] pointer-events-none"
-      >
-        <FaReact size={30} />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -25, 0], x: [0, 10, 0] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[55%] left-[10%] text-[#06B6D4] pointer-events-none"
-      >
-        <SiTailwindcss size={26} />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, 30, 0], x: [0, -8, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[60%] right-[8%] text-[#47A248] pointer-events-none"
-      >
-        <SiMongodb size={26} />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -15, 0], x: [0, 12, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[18%] left-[20%] text-black pointer-events-none"
-      >
-        <SiNextdotjs size={28} />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, 18, 0], x: [0, -12, 0] }}
-        transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[25%] right-[22%] text-black pointer-events-none"
-      >
-        <SiExpress size={26} />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, -22, 0], x: [0, -10, 0] }}
-        transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[70%] left-[6%] text-[#3776AB] pointer-events-none"
-      >
-        <FaPython size={28} />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, 24, 0], x: [0, 14, 0] }}
-        transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[75%] right-[5%] text-[#ED8B00] pointer-events-none"
-      >
-        <FaJava size={28} />
-      </motion.div>
-
-      <div className="max-w-7xl mx-auto w-full relative z-[10] flex flex-col items-center text-center">
-        
-        {/* Elite Badge */}
-        <motion.div
-           initial={{ opacity: 0, y: 30 }}
-           animate={{ opacity: 1, y: 0 }}
-           transition={{ duration: 0.8 }}
-           className="mb-8"
-        >
-          <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-blue-50 border border-blue-200 text-[9px] font-black text-blue-600 shadow-lg shadow-blue-100 uppercase tracking-[0.4em]">
-            <Sparkles size={14} className="text-blue-600 animate-pulse" />
-            <span>Premium Web Development</span>
-          </div>
-        </motion.div>
-        
-        {/* Iconic Heading - Enhanced */}
-        <motion.h1 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black font-outfit leading-[0.95] mb-6 md:mb-8 text-slate-900 tracking-tighter"
-        >
-          Build Elite <br />
-          <span className="relative inline-block text-gradient">
-             Digital Products
-          </span>
-        </motion.h1>
-        
-        {/* Value Prop - Enhanced */}
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="max-w-3xl text-sm sm:text-lg md:text-xl text-slate-600 mb-10 md:mb-12 leading-relaxed font-medium px-2"
-        >
-          We architect high-performance digital experiences through <span className="text-blue-700 font-black">cinematic design</span> and <span className="text-purple-700 font-black">world-class engineering</span>. From concept to launch, we transform visionary ideas into market-leading products.
-        </motion.p>
-        
-        {/* High-Performance CTAs */}
+    <section className="relative min-h-screen w-full overflow-hidden bg-white pt-32 pb-20">
+      {/* Animated background gradient */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-blue-50/30 to-white" />
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mb-8 md:mb-10"
-        >
-          <Link to="/get-started" className="btn-primary group text-sm sm:text-lg px-6 sm:px-10 py-3 sm:py-5 rounded-[1.5rem] sm:rounded-[2rem]">
-            Get Started <ArrowUpRight size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-          </Link>
-          <a href="/portfolio" className="btn-outline group text-sm sm:text-lg px-6 sm:px-10 py-3 sm:py-5 rounded-[1.5rem] sm:rounded-[2rem]">
-            Check Showcase
-          </a>
-        </motion.div>
+          className="absolute top-0 -right-1/3 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl"
+          animate={{ y: [0, 50, 0], x: [0, 30, 0] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div 
+          className="absolute bottom-0 -left-1/4 w-80 h-80 bg-purple-200/15 rounded-full blur-3xl"
+          animate={{ y: [0, -50, 0], x: [0, -30, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </div>
 
-        {/* Startup Stats */}
+      {/* Content */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left Column - Text */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            {/* Badge */}
+            <div className="mb-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-200 text-xs font-black text-blue-600 uppercase tracking-wider">
+              <Sparkles size={14} className="animate-pulse" />
+              Premium Web Development
+            </div>
+
+            {/* Main Heading */}
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight mb-6 text-slate-900">
+              Build Elite 
+              <br />
+              <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-clip-text text-transparent">
+                Digital Products
+              </span>
+            </h1>
+
+            {/* Description */}
+            <p className="text-lg text-slate-600 mb-8 leading-relaxed max-w-xl">
+              We architect high-performance digital experiences through <span className="font-black text-blue-700">cinematic design</span> and <span className="font-black text-purple-700">world-class engineering</span>. From concept to launch, transform your vision into market-leading products.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 mb-12">
+              <Link 
+                to="/get-started"
+                className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-900 text-white rounded-xl font-black hover:bg-black transition-all duration-300 hover:shadow-lg"
+              >
+                Get Started
+                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link 
+                to="/portfolio"
+                className="group inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-slate-200 text-slate-900 rounded-xl font-black hover:bg-slate-50 transition-all duration-300"
+              >
+                See Our Work
+                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            {/* Quick Stats Row */}
+            <div className="flex gap-6 flex-wrap">
+              <div>
+                <p className="text-3xl font-black text-slate-900">20+</p>
+                <p className="text-sm text-slate-600">Active Projects</p>
+              </div>
+              <div className="w-px bg-slate-200" />
+              <div>
+                <p className="text-3xl font-black text-slate-900">100%</p>
+                <p className="text-sm text-slate-600">Satisfaction Rate</p>
+              </div>
+              <div className="w-px bg-slate-200" />
+              <div>
+                <p className="text-3xl font-black text-slate-900">5y+</p>
+                <p className="text-sm text-slate-600">Experience</p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column - Visual */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative h-96 lg:h-full hidden lg:block"
+          >
+            {/* Decorative Cards Stack */}
+            <div className="relative h-full flex items-center justify-center">
+              {/* Card 1 - Blue */}
+              <motion.div
+                animate={{ y: [0, -20, 0], rotate: [-5, 0, -5] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute w-64 h-80 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl shadow-2xl p-8 text-white"
+              >
+                <div className="flex flex-col h-full justify-between">
+                  <div>
+                    <Code2 size={32} />
+                    <h3 className="text-2xl font-black mt-4">Modern Stack</h3>
+                  </div>
+                  <p className="text-sm opacity-90">Latest technologies & frameworks</p>
+                </div>
+              </motion.div>
+
+              {/* Card 2 - Purple */}
+              <motion.div
+                animate={{ y: [0, 20, 0], rotate: [5, 0, 5] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+                className="absolute w-64 h-80 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl shadow-2xl p-8 text-white transform translate-x-20 translate-y-12"
+              >
+                <div className="flex flex-col h-full justify-between">
+                  <div>
+                    <Zap size={32} />
+                    <h3 className="text-2xl font-black mt-4">High Performance</h3>
+                  </div>
+                  <p className="text-sm opacity-90">Lightning-fast & optimized</p>
+                </div>
+              </motion.div>
+
+              {/* Card 3 - Indigo */}
+              <motion.div
+                animate={{ y: [0, -15, 0], rotate: [-3, 0, -3] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+                className="absolute w-64 h-80 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl shadow-2xl p-8 text-white transform -translate-x-20 translate-y-12"
+              >
+                <div className="flex flex-col h-full justify-between">
+                  <div>
+                    <Users size={32} />
+                    <h3 className="text-2xl font-black mt-4">Expert Team</h3>
+                  </div>
+                  <p className="text-sm opacity-90">Dedicated professionals</p>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Stats Grid - Below fold */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.1, duration: 0.9 }}
-          className="w-full max-w-5xl pt-4"
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="mt-20 pt-16 border-t border-slate-200"
         >
-          <p className="text-center text-[8px] font-black uppercase tracking-[0.35em] text-slate-400 mb-8">
-            Trusted by Startups · Scale-ups · Enterprises
+          <p className="text-center text-xs font-black text-slate-400 uppercase tracking-widest mb-12">
+            Why Teams Choose Skyrovix
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-blue-50/50 border border-blue-100/50">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-blue-100 to-blue-50 shadow-md">
-                <Zap size={20} className="text-blue-600" />
-              </div>
-              <h4 className="text-3xl md:text-4xl font-black font-outfit text-slate-900 leading-none">20+</h4>
-              <p className="text-[9px] font-black text-blue-600 uppercase tracking-widest text-center">Projects Done</p>
-              <p className="text-[8px] font-medium text-slate-600 text-center leading-tight">Real impact, measurable results</p>
-            </motion.div>
-            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-purple-50/50 border border-purple-100/50">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-purple-100 to-purple-50 shadow-md">
-                <Shield size={20} className="text-purple-600" />
-              </div>
-              <h4 className="text-3xl md:text-4xl font-black font-outfit text-slate-900 leading-none">100%</h4>
-              <p className="text-[9px] font-black text-purple-600 uppercase tracking-widest text-center">Satisfaction</p>
-              <p className="text-[8px] font-medium text-slate-600 text-center leading-tight">On-time delivery, every time</p>
-            </motion.div>
-            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100/50">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-indigo-100 to-indigo-50 shadow-md">
-                <Terminal size={20} className="text-indigo-600" />
-              </div>
-              <h4 className="text-3xl md:text-4xl font-black font-outfit text-slate-900 leading-none">10+</h4>
-              <p className="text-[9px] font-black text-indigo-600 uppercase tracking-widest text-center">Tech Stacks</p>
-              <p className="text-[8px] font-medium text-slate-600 text-center leading-tight">Modern & scalable solutions</p>
-            </motion.div>
-            <motion.div whileHover={{ y: -4, scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }} className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-pink-50/50 border border-pink-100/50">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-pink-100 to-pink-50 shadow-md">
-                <Sparkles size={20} className="text-pink-600" />
-              </div>
-              <h4 className="text-3xl md:text-4xl font-black font-outfit text-slate-900 leading-none">5y+</h4>
-              <p className="text-[9px] font-black text-pink-600 uppercase tracking-widest text-center">Experience</p>
-              <p className="text-[8px] font-medium text-slate-600 text-center leading-tight">Proven track record</p>
-            </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {stats.map((stat, idx) => {
+              const Icon = stat.icon;
+              return (
+                <motion.div
+                  key={idx}
+                  whileHover={{ y: -8 }}
+                  className={`p-6 rounded-2xl bg-gradient-to-br ${stat.color} border border-white/50 backdrop-blur`}
+                >
+                  <div className={`w-12 h-12 rounded-lg bg-white/30 flex items-center justify-center mb-4`}>
+                    <Icon size={24} className={stat.textColor} />
+                  </div>
+                  <p className={`text-3xl font-black ${stat.textColor} mb-2`}>{stat.value}</p>
+                  <p className="text-sm text-slate-600 font-medium">{stat.label}</p>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
       </div>
