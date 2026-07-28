@@ -71,39 +71,81 @@ const Portfolio = () => {
           {allProjects.map((project, index) => (
             <motion.div
               key={index}
-              whileHover={{ y: -15 }}
-              className="inline-block w-[285px] sm:w-[450px] md:w-[600px] shrink-0 glass-card p-0 rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden border-slate-100 bg-white/60 group/card relative shadow-lg hover:shadow-xl hover:border-blue-200"
+              whileHover={{ y: -20 }}
+              transition={{ duration: 0.3 }}
+              className="inline-block w-[285px] sm:w-[450px] md:w-[600px] shrink-0 group/card relative"
             >
-              <div className="relative aspect-[16/9] overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110"
-                />
+              {/* Card Container with gradient border effect */}
+              <div className="relative rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden bg-gradient-to-br from-white to-slate-50 border border-slate-200 group-hover/card:border-blue-300 shadow-lg group-hover/card:shadow-2xl transition-all duration-500">
+                {/* Gradient accent bar at top */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500" />
                 
-                {/* Actions Overlay */}
-                <div className="absolute inset-0 bg-slate-900/50 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-sm">
-                   <div className="flex gap-6">
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer" className="w-16 h-16 rounded-3xl bg-blue-600 text-white flex items-center justify-center hover:bg-blue-500 transition-all transform hover:scale-110 shadow-lg">
-                         <ExternalLink size={28} />
-                      </a>
-                      <a href={project.github} className="w-16 h-16 rounded-3xl border-2 border-white/60 text-white flex items-center justify-center hover:bg-white hover:text-blue-600 transition-all transform hover:scale-110">
-                         <FaGithub size={28} />
-                      </a>
-                   </div>
+                {/* Image Container */}
+                <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-slate-100 to-slate-200">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110"
+                  />
+                  
+                  {/* Premium overlay gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500" />
+                  
+                  {/* Actions Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/card:opacity-100 transition-all duration-500 transform">
+                    <motion.div 
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      whileHover={{ scale: 1, opacity: 1 }}
+                      className="flex gap-6"
+                    >
+                      <motion.a 
+                        href={project.demo} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        whileHover={{ scale: 1.15, rotate: 5 }}
+                        className="w-16 h-16 rounded-3xl bg-gradient-to-br from-blue-500 to-blue-600 text-white flex items-center justify-center hover:from-blue-600 hover:to-blue-700 transition-all shadow-xl transform"
+                      >
+                        <ExternalLink size={28} />
+                      </motion.a>
+                      <motion.a 
+                        href={project.github}
+                        whileHover={{ scale: 1.15, rotate: -5 }}
+                        className="w-16 h-16 rounded-3xl border-2 border-white/70 text-white flex items-center justify-center hover:bg-white/20 transition-all backdrop-blur-sm shadow-xl transform"
+                      >
+                        <FaGithub size={28} />
+                      </motion.a>
+                    </motion.div>
+                  </div>
                 </div>
-              </div>
 
-              <div className="p-10 justify-between flex items-end">
-                <div>
-                   <span className="text-blue-600 text-[10px] font-black tracking-widest uppercase mb-3 block">{project.category}</span>
-                   <h3 className="text-3xl font-black font-outfit text-slate-900 whitespace-normal line-clamp-1">{project.title}</h3>
+                {/* Content Section */}
+                <div className="p-8 sm:p-10">
+                  {/* Category Badge with gradient */}
+                  <div className="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 mb-4">
+                    <span className="text-blue-700 text-[10px] font-black tracking-[0.15em] uppercase">{project.category}</span>
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-2xl sm:text-3xl font-black font-outfit text-slate-900 mb-4 line-clamp-2 leading-tight">
+                    {project.title}
+                  </h3>
+
+                  {/* Tech Stack Display */}
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((t) => (
+                      <motion.div 
+                        key={t}
+                        whileHover={{ scale: 1.1 }}
+                        className="px-3 py-1 rounded-lg bg-gradient-to-r from-blue-100 to-purple-100 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wide transition-all"
+                      >
+                        {t}
+                      </motion.div>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex gap-2 mb-1">
-                   {project.tech.map((t) => (
-                      <div key={t} className="w-2 h-2 rounded-full bg-blue-600/60" />
-                   ))}
-                </div>
+
+                {/* Bottom accent line */}
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500" />
               </div>
             </motion.div>
           ))}
