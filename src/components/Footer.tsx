@@ -15,31 +15,31 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-white">
+    <footer className="relative overflow-hidden bg-gradient-to-b from-slate-900/50 to-slate-950">
       {/* Top decorative wave */}
-      <div className="absolute top-0 left-0 w-full h-16 bg-gradient-to-b from-slate-50 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-16 bg-gradient-to-b from-slate-900/40 to-transparent" />
 
       <div className="relative pt-24 pb-8 px-3 sm:px-8">
         <div className="max-w-7xl mx-auto">
           {/* TOP SECTION: Brand + CTA */}
-          <div className="relative mb-16 p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
+          <div className="relative mb-16 p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] bg-gradient-to-br from-orange-600/10 via-slate-800/50 to-slate-900/50 border border-orange-600/30 overflow-hidden">
             <div className="absolute inset-0 opacity-5">
-              <div className="absolute top-10 -left-10 w-60 h-60 bg-blue-500 rounded-full blur-3xl" />
-              <div className="absolute -bottom-10 right-10 w-80 h-80 bg-purple-500 rounded-full blur-3xl" />
+              <div className="absolute top-10 -left-10 w-60 h-60 bg-orange-600 rounded-full blur-3xl" />
+              <div className="absolute -bottom-10 right-10 w-80 h-80 bg-cyan-500 rounded-full blur-3xl" />
             </div>
             <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl overflow-hidden shadow-2xl shadow-blue-500/30 ring-2 ring-white/10">
+                <div className="w-12 h-12 rounded-xl overflow-hidden shadow-2xl shadow-orange-600/30 ring-2 ring-orange-600/20">
                   <img src={LOGO_URL} alt="Skyrovix Logo" className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <h3 className="text-white text-xl font-black font-outfit tracking-tight">Let's build something great</h3>
+                  <h3 className="text-slate-100 text-xl font-black font-outfit tracking-tight">Let's build something great</h3>
                   <p className="text-slate-400 text-sm font-medium">Ready to start your next project?</p>
                 </div>
               </div>
               <Link
                 to="/get-started"
-                className="group inline-flex items-center gap-2 bg-white text-slate-900 px-8 py-3.5 rounded-xl font-black text-sm hover:bg-slate-100 transition-all duration-300 shadow-2xl shadow-blue-500/20"
+                className="group inline-flex items-center gap-2 bg-orange-600 text-white px-8 py-3.5 rounded-xl font-black text-sm hover:bg-orange-500 transition-all duration-300 shadow-2xl shadow-orange-600/30"
               >
                 Start a Project
                 <ArrowUp size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -56,11 +56,11 @@ const Footer = () => {
                   <img src={LOGO_URL} alt="Skyrovix Logo" className="w-full h-full object-cover" />
                 </div>
                 <div className="flex flex-col leading-none">
-                  <span className="text-xl font-black font-outfit tracking-tighter text-slate-900 uppercase">SKYROVIX</span>
-                  <span className="text-[8px] font-black tracking-[0.4em] uppercase text-slate-400 mt-0.5">BUILD THE FUTURE</span>
+                  <span className="text-xl font-black font-outfit tracking-tighter text-orange-400 uppercase">SKYROVIX</span>
+                  <span className="text-[8px] font-black tracking-[0.4em] uppercase text-slate-500 mt-0.5">BUILD THE FUTURE</span>
                 </div>
               </Link>
-              <p className="text-slate-500 text-sm leading-relaxed mb-6 font-medium max-w-sm">
+              <p className="text-slate-400 text-sm leading-relaxed mb-6 font-medium max-w-sm">
                 Premium digital solutions studio crafting high-performance web experiences for visionary brands worldwide.
               </p>
               <div className="flex gap-3">
@@ -71,7 +71,7 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     title={social.label}
-                    className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center hover:bg-slate-900 hover:text-white transition-all duration-300 group"
+                    className="w-10 h-10 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-center hover:bg-orange-600 hover:text-white hover:border-orange-600 transition-all duration-300 group"
                   >
                     <social.icon size={15} className="text-slate-500 group-hover:text-white transition-colors" />
                   </a>

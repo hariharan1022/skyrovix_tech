@@ -37,8 +37,8 @@ const allTech = [...techItems, ...techItems, ...techItems];
 
 const TechStack = () => {
   return (
-    <section className="py-12 bg-slate-50 relative overflow-hidden border-y border-slate-100">
-      {/* Reverse Marquee: Left to Right */}
+    <section className="py-12 bg-gradient-to-r from-slate-900/40 to-slate-800/40 relative overflow-hidden border-y border-slate-800/50">
+      {/* Marquee: Left to Right */}
       <div className="relative flex overflow-hidden">
         <motion.div 
           className="flex whitespace-nowrap gap-16 py-6"
@@ -56,18 +56,19 @@ const TechStack = () => {
               key={index}
               className="flex items-center gap-4 group"
             >
-              <div className={`p-4 rounded-2xl bg-white shadow-xl shadow-slate-200/50 transition-all duration-300 group-hover:scale-125 group-hover:rotate-6 ${tech.color}`}>
+              <div className={`p-4 rounded-2xl bg-slate-800/50 backdrop-blur shadow-lg shadow-slate-900/50 transition-all duration-300 group-hover:scale-125 group-hover:rotate-6 border border-slate-700/50 group-hover:border-orange-500/50 ${tech.color}`}>
                 {tech.icon}
               </div>
-              <span className="text-xl font-black font-outfit text-slate-800 uppercase tracking-tighter opacity-20 group-hover:opacity-100 transition-opacity">
+              <span className="text-xl font-black font-outfit text-slate-300 uppercase tracking-tighter opacity-30 group-hover:opacity-100 transition-opacity group-hover:text-orange-400">
                 {tech.name}
               </span>
             </div>
           ))}
         </motion.div>
 
-        {/* Fades */}
-
+        {/* Gradient fades */}
+        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-900/80 to-transparent pointer-events-none z-10" />
+        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-900/80 to-transparent pointer-events-none z-10" />
       </div>
     </section>
   );
