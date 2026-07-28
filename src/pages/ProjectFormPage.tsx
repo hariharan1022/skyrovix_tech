@@ -87,7 +87,7 @@ const ProjectFormPage = () => {
   const prevStep = () => setStep(prev => Math.max(prev - 1, 1));
 
   return (
-    <div className="min-h-screen pt-32 pb-20 px-6 bg-slate-50 relative overflow-hidden">
+    <div className="min-h-screen pt-32 pb-20 px-6 bg-white relative overflow-hidden">
       <div className="max-w-4xl mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}

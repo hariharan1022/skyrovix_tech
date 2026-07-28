@@ -159,7 +159,7 @@ const PortfolioPage = () => {
       </section>
 
       {/* ══ INNOVATION STATS ══ */}
-      <section className="py-20 bg-slate-50 border-y border-slate-100">
+      <section className="py-20 bg-gradient-to-r from-slate-50 to-blue-50 border-y border-blue-200">
          <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
                {[
@@ -190,7 +190,7 @@ const PortfolioPage = () => {
       </section>
 
       {/* ══ CTA SECTION ══ */}
-      <section className="py-24 px-4 sm:px-6 bg-slate-950 relative overflow-hidden">
+      <section className="py-24 px-4 sm:px-6 bg-gradient-to-r from-slate-900 to-slate-800 relative overflow-hidden">
          <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:40px_40px] opacity-20" />
          <div className="max-w-4xl mx-auto text-center relative z-10">
             <motion.h2 

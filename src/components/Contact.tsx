@@ -53,7 +53,7 @@ const Contact = () => {
   ];
 
   return (
-    <section className="py-24 px-6 relative overflow-hidden bg-slate-50">
+    <section className="py-24 px-6 relative overflow-hidden bg-white">
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-20">
         <motion.div
            initial={{ opacity: 0, x: -50 }}

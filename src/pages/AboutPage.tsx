@@ -64,19 +64,19 @@ const AboutPage = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
-      className="bg-slate-50 min-h-screen pt-28 pb-20 relative overflow-hidden"
+      className="bg-white min-h-screen pt-28 pb-20 relative overflow-hidden"
     >
       {/* Immersive Header Banner */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-12">
-        <div className="relative rounded-[2.5rem] bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 sm:p-12 md:p-20 overflow-hidden shadow-2xl text-center md:text-left">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(99,102,241,0.15),transparent_60%)] pointer-events-none" />
+        <div className="relative rounded-[2.5rem] bg-gradient-to-r from-blue-50 via-purple-50 to-indigo-50 p-8 sm:p-12 md:p-20 overflow-hidden shadow-lg border border-blue-200 text-center md:text-left">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(99,102,241,0.08),transparent_60%)] pointer-events-none" />
           
           <div className="relative z-10 max-w-3xl">
             <motion.span 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="inline-block px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-indigo-300 text-xs font-black uppercase tracking-widest mb-6"
+              className="inline-block px-4 py-1.5 rounded-full bg-blue-100 border border-blue-300 text-blue-700 text-xs font-black uppercase tracking-widest mb-6"
             >
               Who We Are
             </motion.span>
@@ -85,16 +85,16 @@ const AboutPage = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black font-outfit text-white leading-tight tracking-tight mb-6"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black font-outfit text-slate-900 leading-tight tracking-tight mb-6"
             >
-              Architecting the <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">Digital Frontier</span>
+              Architecting the <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600">Digital Frontier</span>
             </motion.h1>
             
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="text-slate-300 text-base sm:text-lg md:text-xl font-medium leading-relaxed"
+              className="text-slate-600 text-base sm:text-lg md:text-xl font-medium leading-relaxed"
             >
               Skyrovix brings together high-speed custom code engineering, strategic e-commerce business operations, and premium design standards to build the future of the web.
             </motion.p>
@@ -150,16 +150,16 @@ const AboutPage = () => {
       </section>
 
       {/* Core Philosophy Section */}
-      <section className="py-20 bg-slate-900 rounded-[3rem] mx-4 sm:mx-6 md:mx-10 my-10 overflow-hidden relative">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_70%,rgba(99,102,241,0.08),transparent_50%)] pointer-events-none" />
+      <section className="py-20 bg-gradient-to-r from-slate-50 to-blue-50 rounded-[3rem] mx-4 sm:mx-6 md:mx-10 my-10 overflow-hidden relative border border-blue-200">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_70%,rgba(99,102,241,0.05),transparent_50%)] pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
           <div className="text-center mb-16">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-black uppercase tracking-widest text-indigo-400 mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-blue-100 border border-blue-300 text-xs font-black uppercase tracking-widest text-blue-700 mb-4">
               Our Blueprint
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-outfit text-white tracking-tight">
-              Philosophies We <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Live By</span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-outfit text-slate-900 tracking-tight">
+              Philosophies We <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Live By</span>
             </h2>
           </div>
 
@@ -167,13 +167,13 @@ const AboutPage = () => {
             {corePhilosophy.map((philosophy, idx) => (
               <div 
                 key={idx} 
-                className="bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.12] p-8 rounded-[2rem] transition-all duration-300"
+                className="bg-white border border-slate-200 hover:border-blue-300 p-8 rounded-[2rem] transition-all duration-300 shadow-sm hover:shadow-md"
               >
-                <div className="w-12 h-12 rounded-xl bg-white/[0.05] flex items-center justify-center mb-6">
+                <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center mb-6">
                   {philosophy.icon}
                 </div>
-                <h3 className="text-xl font-black font-outfit text-white mb-3">{philosophy.title}</h3>
-                <p className="text-slate-400 text-xs leading-relaxed font-medium">{philosophy.desc}</p>
+                <h3 className="text-xl font-black font-outfit text-slate-900 mb-3">{philosophy.title}</h3>
+                <p className="text-slate-600 text-xs leading-relaxed font-medium">{philosophy.desc}</p>
               </div>
             ))}
           </div>
