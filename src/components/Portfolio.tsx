@@ -1,116 +1,145 @@
 import { motion } from 'framer-motion';
 import { Sparkles, ExternalLink } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa';
-import project1 from '../assets/img/project/project1.png';
-import project2 from '../assets/img/project/project2.png';
-import project3 from '../assets/img/project/project3.png';
+import chessImg from '../assets/img/project/chess.png';
+import nursingImg from '../assets/img/project/nursing.png';
+import project3Img from '../assets/img/project/project3.png';
+import internshipPlatformImg from '../assets/img/project/skyrovix internship and learning platform.png';
+import aiGroupDiscussionImg from '../assets/img/project/mzcet Ai group discusstion.png';
+import reportAutomationImg from '../assets/img/project/mzcet-weekly report automatio n.png';
 
 const projects = [
   {
     title: 'Master Chess Academy',
     category: 'Elite Academy Platform',
-    image: project1,
-    tech: ['React', 'Framer', 'Tailwind'],
+    image: chessImg,
+    tech: ['React 19', 'Framer Motion', 'Tailwind v4'],
     demo: 'https://hariharan1022.github.io/chess_mca/',
-    github: '#',
   },
   {
-    title: 'Nursing College Portal',
-    category: 'Institutional Portal',
-    image: project2,
-    tech: ['Vite', 'Modern Design', 'SEO'],
-    demo: 'https://hariharan1022.github.io/nursing/',
-    github: '#',
+    title: 'Mount Zion College of Nursing',
+    category: 'Institutional Web Platform',
+    image: nursingImg,
+    tech: ['Vite', 'TypeScript', 'SEO Engine'],
+    demo: 'https://www.mzcn.in/',
   },
   {
-    title: 'Tamilrockes Cinema',
-    category: 'Streaming Ecosystem',
-    image: project3,
-    tech: ['API Core', 'Motion UI'],
+    title: 'Tamilrockes Cinema Hub',
+    category: 'Streaming & Media Engine',
+    image: project3Img,
+    tech: ['REST API Core', 'Motion UI', 'Tailwind'],
     demo: 'https://hariharan1022.github.io/tamilrockes/',
-    github: '#',
+  },
+  {
+    title: 'Skyrovix Virtual Internship',
+    category: 'Certificate & Real Projects Platform',
+    image: internshipPlatformImg,
+    tech: ['React', 'Node.js', 'Express', 'MongoDB'],
+    demo: 'https://www.skyrovix.online/',
+  },
+  {
+    title: 'MZCET AI Discussion Hub',
+    category: 'AI Collaboration System',
+    image: aiGroupDiscussionImg,
+    tech: ['Python AI', 'React', 'Tailwind'],
+    demo: '#',
+  },
+  {
+    title: 'MZCET Faculty Report Engine',
+    category: 'Enterprise Automation System',
+    image: reportAutomationImg,
+    tech: ['TypeScript', 'Node.js', 'Vercel API'],
+    demo: 'https://mzcet-faculty-report.vercel.app/',
   },
 ];
 
-const allProjects = [...projects, ...projects, ...projects];
-
 const Portfolio = () => {
   return (
-    <section id="portfolio" className="py-24 bg-white relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 mb-20 text-center lg:text-left">
+    <section id="portfolio" className="py-24 bg-slate-50/70 relative overflow-hidden border-t border-slate-100">
+      {/* Glow Orbs */}
+      <div className="absolute bottom-0 left-1/3 w-[450px] h-[450px] bg-blue-500/5 rounded-full blur-[130px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center">
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-slate-50 text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 mb-6 border border-slate-100"
+          transition={{ duration: 0.6 }}
+          className="mb-4"
         >
-          <Sparkles size={14} className="text-primary" />
-          <span>Showcase Portfolio</span>
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-xs font-black text-amber-700 uppercase tracking-widest">
+            <Sparkles size={14} /> Showcase Portfolio
+          </span>
         </motion.div>
-        <h2 className="text-5xl md:text-7xl font-black font-outfit text-slate-900 mb-6 leading-tight">
-          Our Latest <span className="text-gradient">Innovations</span>
-        </h2>
-        <p className="text-xl text-slate-500 max-w-2xl font-medium">
-          A collection of digital products meticulously crafted to define the next generation of performance and aesthetics.
-        </p>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-3xl sm:text-5xl font-black font-outfit text-slate-900 mb-4 tracking-tight"
+        >
+          Featured <span className="text-gradient">Innovations</span>
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto font-medium"
+        >
+          Explore live web applications, AI platforms, and enterprise automation engines built with world-class design aesthetics.
+        </motion.p>
       </div>
 
-      {/* Project Marquee */}
-      <div className="relative flex overflow-hidden group">
-        <motion.div 
-          className="flex whitespace-nowrap gap-12 py-12"
-          animate={{ x: [0, -1800] }} 
-          transition={{
-            x: {
-              repeat: Infinity,
-              duration: 35,
-              ease: "linear",
-            },
-          }}
-        >
-          {allProjects.map((project, index) => (
-            <motion.div
-              key={index}
-              whileHover={{ y: -15 }}
-              className="inline-block w-[285px] sm:w-[450px] md:w-[600px] shrink-0 glass-card p-0 rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden border-slate-100 bg-white group/card relative shadow-2xl shadow-slate-200"
-            >
-              <div className="relative aspect-[16/9] overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover/card:scale-110"
-                />
-                
-                {/* Actions Overlay */}
-                <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 flex items-center justify-center backdrop-blur-md">
-                   <div className="flex gap-6">
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer" className="w-16 h-16 rounded-3xl bg-white text-primary flex items-center justify-center hover:bg-slate-900 hover:text-white transition-all transform hover:scale-110 shadow-2xl">
-                         <ExternalLink size={28} />
-                      </a>
-                      <a href={project.github} className="w-16 h-16 rounded-3xl border-2 border-white/40 text-white flex items-center justify-center hover:bg-white hover:text-primary transition-all transform hover:scale-110 backdrop-blur-md">
-                         <FaGithub size={28} />
-                      </a>
-                   </div>
-                </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {projects.map((project, index) => (
+          <motion.div
+            key={project.title}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.08 }}
+            whileHover={{ y: -8 }}
+            className="rounded-3xl bg-white border border-slate-200/90 hover:border-blue-300 backdrop-blur-xl overflow-hidden group shadow-md hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              
+              <div className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 backdrop-blur-xs">
+                <a
+                  href={project.demo}
+                  target={project.demo !== '#' ? '_blank' : '_self'}
+                  rel="noopener noreferrer"
+                  className="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-blue-600/30 transition-all"
+                >
+                  <ExternalLink size={16} /> Live Demo
+                </a>
               </div>
+            </div>
 
-              <div className="p-10 justify-between flex items-end">
-                <div>
-                   <span className="text-primary text-[10px] font-black tracking-widest uppercase mb-3 block">{project.category}</span>
-                   <h3 className="text-3xl font-black font-outfit text-slate-900 whitespace-normal line-clamp-1">{project.title}</h3>
-                </div>
-                <div className="flex gap-2 mb-1">
-                   {project.tech.map((t) => (
-                      <div key={t} className="w-2 h-2 rounded-full bg-slate-200" />
-                   ))}
-                </div>
+            <div className="p-6">
+              <span className="text-xs font-black uppercase text-blue-600 tracking-wider block mb-2">
+                {project.category}
+              </span>
+              <h3 className="text-xl font-black font-outfit text-slate-900 mb-4">
+                {project.title}
+              </h3>
+
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                {project.tech.map((t) => (
+                  <span key={t} className="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-700">
+                    {t}
+                  </span>
+                ))}
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Fades */}
-
+            </div>
+          </motion.div>
+        ))}
       </div>
     </section>
   );

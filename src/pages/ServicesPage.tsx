@@ -1,161 +1,162 @@
 import { motion } from 'framer-motion';
 import {
   Globe, Monitor, Server, Smartphone, Palette, Cloud,
-  ShoppingCart, Search, Shield, ArrowUpRight, Check, Clock,
-  Zap, Code2, GitBranch, Rocket, MessageSquare, PenLine,
+  ShoppingCart, Search, ArrowUpRight, Check, Clock,
+  Zap, Code2, GitBranch, Rocket, MessageSquare, PenLine, ShieldCheck, Sparkles
 } from 'lucide-react';
+import { 
+  SiReact, 
+  SiNextdotjs, 
+  SiTypescript, 
+  SiNodedotjs, 
+  SiTailwindcss, 
+  SiFramer, 
+  SiPostgresql, 
+  SiMongodb, 
+  SiDocker, 
+  SiFigma, 
+  SiGithubactions,
+  SiVite
+} from 'react-icons/si';
+import { FaAws } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import Services from '../components/Services';
-import Internship from '../components/Internship';
 
-/* ─── SERVICE DATA ─────────────────────────────────────── */
+/* ─── FULL SERVICES DATA ────────────────────────────── */
 const fullServices = [
   {
-    icon: <Globe size={28} />,
+    icon: <Globe size={26} />,
     title: 'Web Development',
-    tagline: 'Full-stack, production-grade websites',
+    tagline: 'Full-stack, production-grade applications',
     description:
-      'We build blazing-fast, SEO-ready websites with React, Next.js, and modern backend stacks. Every project is engineered for performance, security, and scalability from day one.',
-    features: ['Custom React / Next.js build', 'REST & GraphQL APIs', 'Database design (SQL/NoSQL)', 'Authentication & security', 'CI/CD & deployment pipeline'],
-    stack: ['React', 'Next.js', 'Node.js', 'MongoDB'],
+      'We build blazing-fast, SEO-ready websites with React 19, Next.js 15, and modern backend stacks engineered for high scalability.',
+    features: ['Custom React / Next.js architecture', 'REST & GraphQL APIs', 'Database design (MongoDB/PostgreSQL)', 'Authentication & OAuth security', 'Automated CI/CD deployment'],
+    stack: ['React 19', 'Next.js 15', 'Node.js', 'MongoDB'],
     delivery: '5–10 days',
-    accent: 'from-blue-500 to-indigo-600',
-    glow: 'rgba(99,102,241,0.12)',
+    accent: 'from-blue-600 to-indigo-600',
     badge: 'Most Requested',
-    badgeColor: 'bg-blue-50 text-blue-700 border-blue-100',
+    badgeColor: 'bg-blue-50 text-blue-700 border-blue-200/80',
   },
   {
-    icon: <Monitor size={28} />,
-    title: 'Frontend Development',
-    tagline: 'Pixel-perfect, interactive interfaces',
+    icon: <Monitor size={26} />,
+    title: 'Frontend Architecture',
+    tagline: 'Pixel-perfect, 60fps micro-interactions',
     description:
-      'We craft interactive, accessible, and highly performant UIs using TypeScript and Tailwind CSS. Every component is animated, responsive, and tested across all browsers.',
-    features: ['TypeScript + Tailwind CSS', 'Framer Motion animations', 'Component libraries', 'Cross-browser testing', 'Accessibility (WCAG)'],
-    stack: ['TypeScript', 'Tailwind', 'Framer Motion', 'Vite'],
+      'We craft interactive, accessible, and highly performant UIs using TypeScript and Tailwind CSS v4. Animated, responsive, and cross-browser verified.',
+    features: ['TypeScript + Tailwind CSS v4', 'Framer Motion 60fps animations', 'Custom component libraries', 'Cross-browser testing', 'WCAG Accessibility standards'],
+    stack: ['TypeScript', 'Tailwind v4', 'Framer Motion', 'Vite'],
     delivery: '3–7 days',
-    accent: 'from-purple-500 to-pink-600',
-    glow: 'rgba(168,85,247,0.12)',
+    accent: 'from-purple-600 to-pink-600',
     badge: null,
     badgeColor: '',
   },
   {
-    icon: <Server size={28} />,
-    title: 'Backend & APIs',
-    tagline: 'Scalable, secure server-side systems',
+    icon: <Server size={26} />,
+    title: 'Backend Systems & APIs',
+    tagline: 'Scalable, secure server infrastructure',
     description:
-      'Robust REST and GraphQL APIs, microservices architecture, and database management. We design systems that handle real traffic with graceful scaling and zero downtime.',
-    features: ['Node.js / Express APIs', 'Database optimization', 'Auth (JWT / OAuth)', 'Rate limiting & security', 'Automated testing'],
+      'Robust REST & GraphQL APIs, microservices architecture, and database management. Designed to handle traffic spikes with zero downtime.',
+    features: ['Node.js & Express REST APIs', 'Database indexing & query optimization', 'JWT Auth & Rate limiting', 'Security sanitization layers', 'Automated integration tests'],
     stack: ['Node.js', 'Express', 'PostgreSQL', 'Redis'],
     delivery: '5–12 days',
-    accent: 'from-pink-500 to-rose-600',
-    glow: 'rgba(236,72,153,0.12)',
+    accent: 'from-pink-600 to-rose-600',
     badge: null,
     badgeColor: '',
   },
   {
-    icon: <Smartphone size={28} />,
-    title: 'Responsive Design',
-    tagline: 'Flawless on every screen & device',
+    icon: <Smartphone size={26} />,
+    title: 'Responsive & Mobile UX',
+    tagline: 'Flawless performance on every screen',
     description:
-      'We ensure your product looks and works beautifully on mobiles, tablets, and desktops. Mobile-first methodology with thorough QA across real devices.',
-    features: ['Mobile-first approach', 'Breakpoint-perfect layouts', 'Touch gesture support', 'Device & browser QA', 'Performance optimization'],
-    stack: ['CSS Grid', 'Flexbox', 'Tailwind', 'Chrome DevTools'],
+      'Mobile-first methodology with thorough QA across iOS, Android, tablets, and desktop resolutions ensuring consistent user experience.',
+    features: ['Mobile-first responsive design', 'Breakpoint-perfect layouts', 'Touch gesture interaction', 'Cross-device browser QA', 'Performance score optimization'],
+    stack: ['CSS Grid', 'Tailwind', 'Chrome DevTools'],
     delivery: '2–5 days',
-    accent: 'from-cyan-500 to-blue-600',
-    glow: 'rgba(6,182,212,0.12)',
+    accent: 'from-cyan-600 to-blue-600',
     badge: null,
     badgeColor: '',
   },
   {
-    icon: <ShoppingCart size={28} />,
+    icon: <ShoppingCart size={26} />,
     title: 'E-Commerce Solutions',
-    tagline: 'Convert browsers into buyers',
+    tagline: 'High-conversion digital storefronts',
     description:
-      'From product catalogues to full checkout flows, we build e-commerce platforms that convert. Integrated payments, inventory, and order management — all in one.',
-    features: ['Razorpay / Stripe integration', 'Product & cart management', 'Admin dashboard', 'Order tracking', 'Email notifications'],
-    stack: ['React', 'Node.js', 'Razorpay', 'Firebase'],
+      'From product catalogues to custom checkout flows, Etsy/eBay integrations, and automated inventory sync built for revenue growth.',
+    features: ['Stripe & Razorpay payment checkouts', 'Product & cart management', 'Admin control dashboard', 'Order tracking system', 'Automated email receipts'],
+    stack: ['React', 'Node.js', 'Stripe', 'MongoDB'],
     delivery: '10–18 days',
-    accent: 'from-emerald-500 to-teal-600',
-    glow: 'rgba(16,185,129,0.12)',
-    badge: 'New',
-    badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-100',
+    accent: 'from-emerald-600 to-teal-600',
+    badge: 'Popular',
+    badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
   },
   {
-    icon: <Palette size={28} />,
-    title: 'UI/UX Design',
-    tagline: 'Cinematic design that earns trust',
+    icon: <Palette size={26} />,
+    title: 'UI/UX Design Systems',
+    tagline: 'Cinematic interfaces that build trust',
     description:
-      "Visual identities that communicate your brand's premium position. We design in Figma with a focus on user psychology, conversion, and aesthetic excellence.",
-    features: ['Figma design system', 'User journey mapping', 'Wireframes & prototypes', 'Brand style guide', 'Handoff to dev-ready'],
+      "Visual brand identity and Figma UI design systems tailored to user psychology, conversion optimization, and visual excellence.",
+    features: ['Figma design systems & tokens', 'User journey mapping & UX flows', 'Interactive wireframes & prototypes', 'Brand style guide documentation', 'Developer-ready design handoffs'],
     stack: ['Figma', 'FigJam', 'Framer', 'Adobe CC'],
     delivery: '3–8 days',
-    accent: 'from-amber-500 to-orange-600',
-    glow: 'rgba(245,158,11,0.12)',
+    accent: 'from-amber-600 to-orange-600',
     badge: null,
     badgeColor: '',
   },
   {
-    icon: <Search size={28} />,
-    title: 'SEO & Performance',
-    tagline: 'Rank higher, load faster',
+    icon: <Search size={26} />,
+    title: 'Technical SEO & Speed',
+    tagline: 'Rank higher, load in milliseconds',
     description:
-      'Technical SEO audits, Core Web Vitals optimization, and structured data implementation. We make sure your site gets found and keeps users engaged.',
-    features: ['Technical SEO audit', 'Core Web Vitals (LCP/CLS)', 'Meta & schema markup', 'Sitemap & robots.txt', 'Google Search Console setup'],
-    stack: ['Lighthouse', 'Google Search Console', 'Ahrefs', 'Next.js'],
+      'Technical SEO audits, Core Web Vitals optimization, and structured schema markup to maximize search ranking and conversion rates.',
+    features: ['Technical SEO audit & fix', 'Core Web Vitals (LCP/CLS/FID)', 'Meta & JSON-LD schema markup', 'Sitemap & robots.txt generation', 'Google Search Console optimization'],
+    stack: ['Lighthouse', 'Search Console', 'Ahrefs', 'Next.js'],
     delivery: '2–4 days',
-    accent: 'from-rose-500 to-red-600',
-    glow: 'rgba(244,63,94,0.12)',
+    accent: 'from-rose-600 to-red-600',
     badge: null,
     badgeColor: '',
   },
   {
-    icon: <Cloud size={28} />,
-    title: 'Cloud & Deployment',
-    tagline: 'Zero-downtime, iron-clad infrastructure',
+    icon: <Cloud size={26} />,
+    title: 'Cloud & DevOps Deployment',
+    tagline: 'Zero-downtime automated pipelines',
     description:
-      'We handle hosting, CI/CD pipelines, domain setup, and SSL so your product is live and safe. From GitHub Actions to AWS — we configure the entire DevOps stack.',
-    features: ['Vercel / AWS / Netlify setup', 'GitHub Actions CI/CD', 'Domain & SSL config', 'Environment management', 'Uptime monitoring'],
+      'We manage cloud hosting, GitHub Actions CI/CD pipelines, custom SSL certificates, and DNS settings so your product is secure online.',
+    features: ['Vercel / AWS / Netlify hosting', 'GitHub Actions automated CI/CD', 'Custom domain & SSL configuration', 'Environment variable security', '24/7 Uptime monitoring'],
     stack: ['Vercel', 'AWS', 'GitHub Actions', 'Docker'],
     delivery: '1–3 days',
-    accent: 'from-violet-500 to-purple-600',
-    glow: 'rgba(139,92,246,0.12)',
+    accent: 'from-violet-600 to-purple-600',
     badge: null,
     badgeColor: '',
   },
 ];
 
 /* ─── PROCESS STEPS ───────────────────────────────────── */
-const process = [
-  { step: '01', title: 'Discovery Call', desc: 'We understand your goals, audience, and scope through a free 30-minute consultation.', icon: <MessageSquare size={22} /> },
-  { step: '02', title: 'Design & Plan', desc: 'We create wireframes, select the tech stack, and plan the entire build roadmap.', icon: <PenLine size={22} /> },
-  { step: '03', title: 'Build & Iterate', desc: 'Agile development with daily progress updates and review checkpoints.', icon: <Code2 size={22} /> },
-  { step: '04', title: 'Test & QA', desc: 'Rigorous cross-device, cross-browser, and performance testing before delivery.', icon: <Shield size={22} /> },
-  { step: '05', title: 'Deploy & Launch', desc: 'We handle the live deployment, DNS, SSL, and post-launch monitoring.', icon: <Rocket size={22} /> },
-  { step: '06', title: 'Support & Grow', desc: 'Ongoing support, feature updates, and performance improvements after launch.', icon: <GitBranch size={22} /> },
+const processSteps = [
+  { step: '01', title: 'Discovery & Scope', desc: 'We align on your project goals, technical requirements, and target user experience during an initial consultation.', icon: <MessageSquare size={20} /> },
+  { step: '02', title: 'Architecture & Design', desc: 'We build UI wireframes, design systems, and select optimal tech stack architecture for your build.', icon: <PenLine size={20} /> },
+  { step: '03', title: 'Agile Engineering', desc: 'Clean, modular development with daily progress milestones and continuous code commits.', icon: <Code2 size={20} /> },
+  { step: '04', title: 'QA & Testing', desc: 'Rigorous performance audits, cross-browser compatibility checks, and security sanitization.', icon: <ShieldCheck size={20} /> },
+  { step: '05', title: 'Production Launch', desc: 'Zero-downtime deployment to Vercel/AWS with custom domain routing and SSL setup.', icon: <Rocket size={20} /> },
+  { step: '06', title: 'Growth & Optimization', desc: 'Ongoing maintenance, feature enhancements, and continuous speed improvements after launch.', icon: <GitBranch size={20} /> },
 ];
 
-/* ─── TECH STACK ──────────────────────────────────────── */
+/* ─── TECH STACK CHIPS ────────────────────────────────── */
 const techStack = [
-  { name: 'React.js', color: '#61DAFB' },
-  { name: 'Next.js', color: '#000000' },
-  { name: 'TypeScript', color: '#3178C6' },
-  { name: 'Node.js', color: '#339933' },
-  { name: 'Tailwind CSS', color: '#06B6D4' },
-  { name: 'Framer Motion', color: '#FF0055' },
-  { name: 'Firebase', color: '#FFCA28' },
-  { name: 'PostgreSQL', color: '#336791' },
-  { name: 'MongoDB', color: '#47A248' },
-  { name: 'Docker', color: '#2496ED' },
-  { name: 'Figma', color: '#F24E1E' },
-  { name: 'GitHub Actions', color: '#2088FF' },
+  { name: 'React 19', icon: <SiReact className="text-cyan-500 text-lg" /> },
+  { name: 'Next.js 15', icon: <SiNextdotjs className="text-slate-900 text-lg" /> },
+  { name: 'TypeScript', icon: <SiTypescript className="text-blue-600 text-lg" /> },
+  { name: 'Node.js', icon: <SiNodedotjs className="text-emerald-600 text-lg" /> },
+  { name: 'Tailwind v4', icon: <SiTailwindcss className="text-cyan-600 text-lg" /> },
+  { name: 'Framer Motion', icon: <SiFramer className="text-purple-600 text-lg" /> },
+  { name: 'PostgreSQL', icon: <SiPostgresql className="text-blue-600 text-lg" /> },
+  { name: 'MongoDB', icon: <SiMongodb className="text-emerald-500 text-lg" /> },
+  { name: 'Docker', icon: <SiDocker className="text-blue-500 text-lg" /> },
+  { name: 'Figma', icon: <SiFigma className="text-rose-500 text-lg" /> },
+  { name: 'GitHub Actions', icon: <SiGithubactions className="text-blue-600 text-lg" /> },
+  { name: 'AWS Cloud', icon: <FaAws className="text-amber-600 text-lg" /> },
+  { name: 'Vite Engine', icon: <SiVite className="text-indigo-600 text-lg" /> },
 ];
 
-const fadeUp: any = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.08, duration: 0.7, ease: "easeOut" as any } }),
-};
-
-/* ─── PAGE ────────────────────────────────────────────── */
 const ServicesPage = () => {
   return (
     <motion.div
@@ -163,252 +164,238 @@ const ServicesPage = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
+      className="bg-white"
     >
-      {/* ══ HERO BANNER ══════════════════════════════════ */}
-      <section className="relative pt-32 pb-20 px-4 sm:px-6 overflow-hidden bg-white">
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:40px_40px] opacity-30" />
-        </div>
+      {/* ══ HERO BANNER ══ */}
+      <section className="relative pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-white">
+        <div className="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[140px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 text-white text-[10px] font-black uppercase tracking-[0.35em] mb-8 shadow-xl">
-            <Zap size={12} className="text-yellow-400" />
-            What We Build
+        <div className="max-w-7xl mx-auto text-center relative z-10">
+          <motion.div 
+            initial={{ opacity: 0, y: 15 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-4.5 py-2 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-black uppercase tracking-[0.2em] mb-6 shadow-xs"
+          >
+            <Zap size={14} className="text-amber-500" />
+            <span>End-to-End Capabilities</span>
           </motion.div>
 
-          <motion.h1 initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-            className="text-4xl sm:text-6xl md:text-8xl font-black font-outfit text-slate-900 leading-[0.95] tracking-tighter mb-8">
-            Our Digital <span className="text-gradient">Services</span>
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-4xl sm:text-6xl md:text-7xl font-black font-outfit text-slate-900 leading-[1.05] tracking-tight mb-6"
+          >
+            Engineering <span className="text-gradient">Architectural Excellence</span>
           </motion.h1>
 
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.7 }}
-            className="text-lg sm:text-xl md:text-2xl text-slate-500 max-w-3xl mx-auto font-medium leading-relaxed mb-10">
-            From idea to launch — we cover every layer of your digital product with{' '}
-            <span className="text-slate-900 font-black">world-class precision.</span>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ delay: 0.25, duration: 0.6 }}
+            className="text-base sm:text-xl text-slate-600 max-w-3xl mx-auto font-medium leading-relaxed mb-8"
+          >
+            From initial prototype to production deployment — we deliver web software built with <span className="text-slate-900 font-black">uncompromising precision.</span>
           </motion.p>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/get-started"
-              className="btn-primary group px-10 py-5 rounded-2xl text-sm sm:text-base shadow-[0_20px_60px_rgba(0,0,0,0.1)] hover:shadow-primary/20">
-              Start a Project <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <motion.div 
+            initial={{ opacity: 0, y: 15 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ delay: 0.35 }}
+            className="flex flex-wrap items-center justify-center gap-4"
+          >
+            <Link 
+              to="/get-started"
+              className="bg-gradient-to-r from-blue-600 to-purple-600 text-white font-black text-sm sm:text-base px-8 py-4 rounded-full shadow-lg shadow-blue-600/30 hover:scale-105 transition-all flex items-center gap-2 group"
+            >
+              <span>Start Your Build</span>
+              <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </Link>
-            <Link to="/pricing" className="btn-outline px-10 py-5 rounded-2xl text-sm sm:text-base">
-              View Pricing
+            
+            <Link 
+              to="/portfolio" 
+              className="bg-white border border-slate-200 text-slate-800 font-black text-sm sm:text-base px-8 py-4 rounded-full shadow-sm hover:border-slate-300 hover:scale-105 transition-all flex items-center gap-2 group"
+            >
+              <Sparkles size={16} className="text-amber-500 group-hover:rotate-12 transition-transform" />
+              <span>Explore Portfolio</span>
             </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* ══ MARQUEE (existing) ═══════════════════════════ */}
+      {/* ══ MARQUEE SERVICES ══ */}
       <Services />
 
-      {/* ══ FULL SERVICE CARDS ═══════════════════════════ */}
-      <section className="py-20 md:py-28 px-4 sm:px-6 bg-slate-50 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:36px_36px] opacity-40 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-14 md:mb-20">
-            <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
-              className="text-[10px] font-black uppercase tracking-[0.35em] text-slate-400 mb-4">
-              Deep Dive
-            </motion.p>
-            <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
-              className="text-3xl sm:text-5xl md:text-7xl font-black font-outfit text-slate-900 tracking-tighter leading-[1] mb-5">
+      {/* ══ FULL SERVICES SPECIFICATION GRID ══ */}
+      <section className="py-20 bg-slate-50/70 border-t border-slate-100 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          <div className="text-center mb-16">
+            <span className="px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-xs font-black text-blue-700 uppercase tracking-widest inline-block mb-3">
+              Comprehensive Specifications
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-black font-outfit text-slate-900 tracking-tight mb-4">
               Everything We <span className="text-gradient">Offer</span>
-            </motion.h2>
-            <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}
-              className="text-slate-500 text-base md:text-xl max-w-2xl mx-auto font-medium">
-              Each service is a complete, end-to-end solution — not just a piece of the puzzle.
-            </motion.p>
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-medium">
+              Every service is delivered as a complete, end-to-end solution with dedicated QA and deployment support.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
-            {fullServices.map((svc, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {fullServices.map((svc, idx) => (
               <motion.div
                 key={svc.title}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-50px' }}
-                variants={fadeUp}
-                custom={i % 3}
-                whileHover={{ y: -6, transition: { type: 'spring', stiffness: 300 } }}
-                className="relative bg-white rounded-[2.5rem] border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.09)] transition-shadow duration-500 overflow-hidden group"
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.05 }}
+                whileHover={{ y: -8 }}
+                className="bg-white rounded-3xl border border-slate-200/90 hover:border-blue-300 shadow-md hover:shadow-xl transition-all duration-500 overflow-hidden flex flex-col justify-between group p-8"
               >
-                {/* Top accent line */}
-                <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${svc.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-
-                <div className="p-7 md:p-9">
-                  {/* Badge */}
-                  {svc.badge && (
-                    <span className={`inline-block mb-4 text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border ${svc.badgeColor}`}>
-                      {svc.badge}
-                    </span>
-                  )}
-
-                  {/* Icon */}
-                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${svc.accent} text-white flex items-center justify-center mb-5 shadow-lg`}
-                    style={{ boxShadow: `0 8px 24px ${svc.glow}` }}>
-                    {svc.icon}
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className={`w-13 h-13 rounded-2xl bg-gradient-to-tr ${svc.accent} text-white flex items-center justify-center p-3 shadow-md group-hover:scale-110 transition-transform`}>
+                      {svc.icon}
+                    </div>
+                    {svc.badge && (
+                      <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border ${svc.badgeColor}`}>
+                        {svc.badge}
+                      </span>
+                    )}
                   </div>
 
-                  {/* Title + tagline */}
-                  <h3 className="text-xl md:text-2xl font-black font-outfit text-slate-900 mb-1">{svc.title}</h3>
-                  <p className={`text-xs font-black uppercase tracking-widest bg-gradient-to-r ${svc.accent} bg-clip-text text-transparent mb-4`}>{svc.tagline}</p>
+                  <h3 className="text-xl font-black font-outfit text-slate-900 mb-1">{svc.title}</h3>
+                  <p className="text-xs font-black uppercase tracking-wider text-blue-600 mb-4">{svc.tagline}</p>
+                  <p className="text-slate-600 text-sm leading-relaxed font-medium mb-6">{svc.description}</p>
 
-                  {/* Description */}
-                  <p className="text-slate-500 text-sm md:text-base leading-relaxed font-medium mb-6">{svc.description}</p>
-
-                  {/* Features */}
+                  {/* Features list */}
                   <ul className="space-y-2.5 mb-6">
-                    {svc.features.map((f) => (
-                      <li key={f} className="flex items-start gap-3">
-                        <div className={`mt-0.5 w-5 h-5 rounded-full bg-gradient-to-br ${svc.accent} flex items-center justify-center flex-shrink-0`}>
-                          <Check size={11} strokeWidth={3} className="text-white" />
+                    {svc.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5">
+                        <div className="mt-0.5 w-4 h-4 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-200/80">
+                          <Check size={10} strokeWidth={3} />
                         </div>
-                        <span className="text-slate-600 text-sm font-semibold">{f}</span>
+                        <span className="text-slate-700 text-xs font-bold">{feature}</span>
                       </li>
                     ))}
                   </ul>
+                </div>
 
-                  {/* Footer row */}
-                  <div className="flex items-center justify-between pt-5 border-t border-slate-100">
-                    <div className="flex flex-wrap gap-1.5">
-                      {svc.stack.map((s) => (
-                        <span key={s} className="text-[9px] font-black uppercase tracking-wide px-2.5 py-1 rounded-lg bg-slate-50 text-slate-500 border border-slate-100">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex items-center gap-1.5 text-[10px] font-black text-slate-400 whitespace-nowrap ml-3">
-                      <Clock size={12} />
-                      {svc.delivery}
-                    </div>
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <div className="flex flex-wrap gap-1.5">
+                    {svc.stack.map((item) => (
+                      <span key={item} className="text-[10px] font-black uppercase px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-600">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-1 text-[10px] font-black text-slate-400 whitespace-nowrap ml-2">
+                    <Clock size={12} />
+                    <span>{svc.delivery}</span>
                   </div>
                 </div>
               </motion.div>
             ))}
           </div>
+
         </div>
       </section>
 
-      {/* ══ PROCESS SECTION ══════════════════════════════ */}
-      <section className="py-20 md:py-28 px-4 sm:px-6 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-14 md:mb-20">
-            <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
-              className="text-[10px] font-black uppercase tracking-[0.35em] text-slate-400 mb-4">
-              How We Work
-            </motion.p>
-            <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
-              className="text-3xl sm:text-5xl md:text-7xl font-black font-outfit text-slate-900 tracking-tighter leading-[1] mb-5">
-              Our <span className="text-gradient">Process</span>
-            </motion.h2>
-            <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}
-              className="text-slate-500 text-base md:text-xl max-w-2xl mx-auto font-medium">
-              A transparent, collaborative workflow designed to deliver on time — every time.
-            </motion.p>
+      {/* ══ WORKFLOW & PROCESS ══ */}
+      <section className="py-20 bg-white border-t border-slate-100 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          <div className="text-center mb-16">
+            <span className="px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-xs font-black text-blue-700 uppercase tracking-widest inline-block mb-3">
+              Transparent Engineering Workflow
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-black font-outfit text-slate-900 tracking-tight mb-4">
+              Our Development <span className="text-gradient">Process</span>
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-medium">
+              A structured, collaborative pipeline designed to ship high-speed digital products on schedule.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
-            {process.map((step, i) => (
-              <motion.div
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {processSteps.map((step) => (
+              <div
                 key={step.step}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-50px' }}
-                variants={fadeUp}
-                custom={i % 3}
-                whileHover={{ y: -5, transition: { type: 'spring', stiffness: 300 } }}
-                className="relative bg-white border border-slate-100 rounded-3xl p-7 md:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_50px_rgba(0,0,0,0.08)] transition-shadow duration-500 group overflow-hidden"
+                className="bg-white border border-slate-200/90 rounded-3xl p-8 shadow-sm hover:shadow-md hover:border-blue-300 transition-all duration-300 relative group overflow-hidden"
               >
-                {/* Step number background */}
-                <div className="absolute -top-4 -right-4 text-[6rem] font-black text-slate-50 leading-none select-none pointer-events-none group-hover:text-blue-50 transition-colors duration-500">
+                <div className="absolute top-4 right-6 text-4xl font-black font-outfit text-slate-100 group-hover:text-blue-100 transition-colors">
                   {step.step}
                 </div>
-
-                <div className="relative z-10">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center mb-5 group-hover:bg-primary transition-colors duration-500">
-                    {step.icon}
-                  </div>
-                  <h3 className="text-lg md:text-xl font-black font-outfit text-slate-900 mb-3">{step.title}</h3>
-                  <p className="text-slate-500 text-sm md:text-base leading-relaxed font-medium">{step.desc}</p>
+                <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  {step.icon}
                 </div>
-              </motion.div>
+                <h3 className="text-xl font-black font-outfit text-slate-900 mb-2">{step.title}</h3>
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">{step.desc}</p>
+              </div>
             ))}
           </div>
+
         </div>
       </section>
 
-      {/* ══ INTERNSHIP DOMAINS ════════════════════════════ */}
-      <Internship />
-
-      {/* ══ TECH STACK ═══════════════════════════════════ */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 bg-slate-50 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12 md:mb-16">
-            <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
-              className="text-[10px] font-black uppercase tracking-[0.35em] text-slate-400 mb-4">
-              Technologies
-            </motion.p>
-            <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
-              className="text-3xl sm:text-5xl md:text-6xl font-black font-outfit text-slate-900 tracking-tighter leading-[1]">
-              Built With the <span className="text-gradient">Best Stack</span>
-            </motion.h2>
-          </div>
-          <div className="flex flex-wrap justify-center gap-3 md:gap-4">
-            {techStack.map((tech, i) => (
-              <motion.div
+      {/* ══ TECH STACK SUMMARY ══ */}
+      <section className="py-16 bg-slate-50/70 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 block mb-6">
+            Engineered With Industry Standard Technologies
+          </span>
+          <div className="flex flex-wrap justify-center gap-3">
+            {techStack.map((tech) => (
+              <div
                 key={tech.name}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                custom={i % 6}
-                whileHover={{ scale: 1.08, y: -3 }}
-                transition={{ type: 'spring', stiffness: 300 }}
-                className="flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md hover:border-slate-200 transition-all duration-300 cursor-default"
+                className="flex items-center gap-2.5 px-4.5 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-blue-300 transition-all text-xs font-black text-slate-800"
               >
-                <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: tech.color }} />
-                <span className="text-sm font-black text-slate-700">{tech.name}</span>
-              </motion.div>
+                <div className="p-1 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center">
+                  {tech.icon}
+                </div>
+                <span>{tech.name}</span>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ══ CTA SECTION ══════════════════════════════════ */}
-      <section className="py-20 md:py-28 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:40px_40px] opacity-20" />
-        </div>
+      {/* ══ CTA SECTION (Light Theme) ══ */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden border-t border-slate-100">
+        <div className="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none" />
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/10 text-white text-[10px] font-black uppercase tracking-[0.35em] mb-8">
-            <Rocket size={12} className="text-yellow-400" />
-            Ready to Build?
-          </motion.div>
-          <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
-            className="text-3xl sm:text-5xl md:text-7xl font-black font-outfit text-white tracking-tighter leading-[1] mb-6">
-            Let's Build Something <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Extraordinary</span>
-          </motion.h2>
-          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}
-            className="text-slate-400 text-base md:text-xl font-medium max-w-2xl mx-auto mb-10 leading-relaxed">
-            Tell us about your project — we'll craft a tailored solution, a clear timeline, and a fixed price. No surprises.
-          </motion.p>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={3}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/get-started"
-              className="group inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-white text-slate-900 font-black text-sm sm:text-base hover:bg-primary hover:text-white hover:scale-[1.03] transition-all duration-500 shadow-2xl shadow-black/30">
-              Start Your Project <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-black uppercase tracking-widest mb-6">
+            <Rocket size={14} className="text-blue-600" />
+            <span>Ready to Build?</span>
+          </div>
+          
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black font-outfit text-slate-900 tracking-tight leading-tight mb-6">
+            Let's Build Something <span className="text-gradient">Extraordinary</span>
+          </h2>
+          
+          <p className="text-slate-600 text-base sm:text-lg font-medium max-w-2xl mx-auto mb-10 leading-relaxed">
+            Tell us about your project requirements — we'll craft a tailored architecture roadmap, timeline, and proposal.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link 
+              to="/get-started"
+              className="bg-gradient-to-r from-blue-600 to-purple-600 text-white font-black text-sm sm:text-base px-8 py-4 rounded-full shadow-lg shadow-blue-600/30 hover:scale-105 transition-all flex items-center gap-2 group"
+            >
+              <span>Start Your Build</span>
+              <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </Link>
-            <Link to="/pricing"
-              className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/20 text-white font-black text-sm sm:text-base hover:bg-white/10 transition-all duration-500">
-              See Pricing
+            
+            <Link 
+              to="/contact"
+              className="bg-white border border-slate-200 text-slate-800 font-black text-sm sm:text-base px-8 py-4 rounded-full shadow-xs hover:border-slate-300 hover:scale-105 transition-all"
+            >
+              Contact Engineering Team
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
 

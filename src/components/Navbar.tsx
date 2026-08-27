@@ -15,51 +15,58 @@ const Navbar = () => {
     { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
     { name: 'Portfolio', href: '/portfolio' },
-    { name: 'Internship', href: '/internship' },
     { name: 'Contact', href: '/contact' },
   ];
 
+  const handleNavClick = () => {
+    setIsMenuOpen(false);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  };
+
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 30);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <nav
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-in-out px-3 sm:px-8 py-3 sm:py-5',
-        isScrolled ? 'py-2 sm:py-3' : 'bg-transparent'
-      )}
-    >
-      <div className={cn(
-        "max-w-7xl mx-auto flex items-center justify-between transition-all duration-500 rounded-[1.5rem] sm:rounded-[2.5rem] px-4 sm:px-8 py-2 sm:py-3",
-        isScrolled ? "glass shadow-[0_20px_60px_rgba(0,0,0,0.05)] border-slate-100/50" : "bg-transparent border-transparent"
-      )}>
-        <Link to="/" className="group flex items-center gap-4">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl overflow-hidden shadow-xl transition-all duration-500 group-hover:rotate-12 group-hover:scale-110">
-              <img src={LOGO_URL} alt="Skyrovix Logo" className="w-full h-full object-cover" />
-            </div>
-            <div className="flex flex-col font-outfit leading-none">
-              <span className="text-base sm:text-xl font-black tracking-tighter text-slate-900 uppercase">
-                SKYROVIX
-              </span>
-              <span className="hidden sm:block text-[8px] font-black tracking-[0.3em] uppercase text-slate-400 mt-0.5">BUILD THE FUTURE</span>
-            </div>
+    <nav className="fixed top-3 left-3 right-3 sm:left-6 sm:right-6 z-50 transition-all duration-500">
+      <div
+        className={cn(
+          "max-w-7xl mx-auto flex items-center justify-between bg-white/90 backdrop-blur-2xl border border-slate-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.05)] rounded-full px-4 sm:px-6 py-2 sm:py-2.5 transition-all duration-500",
+          isScrolled && "shadow-[0_15px_45px_rgba(37,99,235,0.1)] border-blue-200/80 bg-white/95"
+        )}
+      >
+        {/* Brand Logo */}
+        <Link to="/" onClick={handleNavClick} className="group flex items-center gap-3">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-slate-200/90 shadow-sm flex items-center justify-center bg-black shrink-0 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105">
+            <img src={LOGO_URL} alt="Skyrovix Logo" className="w-full h-full object-cover" />
+          </div>
+          <div className="flex flex-col font-outfit leading-none">
+            <span className="text-sm sm:text-lg font-black tracking-tight text-slate-900 uppercase">
+              SKYROVIX
+            </span>
+            <span className="hidden sm:block text-[8px] font-black tracking-[0.25em] uppercase text-blue-600 mt-0.5">
+              BUILD THE FUTURE
+            </span>
+          </div>
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
-          <div className="flex items-center gap-6">
+        {/* Desktop Nav Links */}
+        <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          <div className="flex items-center gap-5 lg:gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.href}
+                onClick={handleNavClick}
                 className={cn(
-                  "nav-link transition-all duration-500",
-                  location.pathname === link.href ? "active scale-110" : "opacity-60 hover:opacity-100"
+                  "text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 py-1",
+                  location.pathname === link.href 
+                    ? "text-blue-600 scale-105" 
+                    : "text-slate-500 hover:text-slate-900"
                 )}
               >
                 {link.name}
@@ -67,9 +74,13 @@ const Navbar = () => {
             ))}
           </div>
           
-          <div className="w-[1px] h-6 bg-slate-100 mx-2" />
+          <div className="w-[1px] h-5 bg-slate-200/90 mx-1" />
           
-          <Link to="/get-started" className="btn-primary py-3 px-8 text-xs shadow-none hover:shadow-xl">
+          <Link 
+            to="/get-started" 
+            onClick={handleNavClick}
+            className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white font-black text-xs px-5 py-2.5 rounded-full shadow-md shadow-blue-600/25 hover:shadow-lg hover:shadow-blue-600/35 hover:scale-105 active:scale-95 transition-all"
+          >
             Let's Collaborate
           </Link>
         </div>
@@ -78,9 +89,9 @@ const Navbar = () => {
         <div className="md:hidden">
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="w-10 h-10 rounded-2xl bg-slate-50 text-slate-900 flex items-center justify-center hover:bg-slate-100 transition-all shadow-sm"
+            className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 text-slate-900 flex items-center justify-center hover:bg-slate-200 transition-all shadow-xs"
           >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
@@ -89,33 +100,33 @@ const Navbar = () => {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -20 }}
+            initial={{ opacity: 0, scale: 0.95, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            transition={{ duration: 0.4, ease: "circOut" }}
-            className="md:hidden absolute top-full left-3 right-3 sm:left-8 sm:right-8 glass p-10 rounded-[3rem] mt-6 border-slate-100 shadow-[0_40px_100px_rgba(0,0,0,0.1)]"
+            exit={{ opacity: 0, scale: 0.95, y: -10 }}
+            transition={{ duration: 0.3, ease: "circOut" }}
+            className="md:hidden absolute top-full left-0 right-0 max-w-7xl mx-auto mt-2 bg-white/95 backdrop-blur-2xl p-6 rounded-3xl border border-slate-200 shadow-2xl"
           >
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   to={link.href}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={handleNavClick}
                   className={cn(
-                    "text-2xl font-black font-outfit transition-all duration-300",
-                    location.pathname === link.href ? "text-slate-900 translate-x-4" : "text-slate-300 hover:text-slate-400"
+                    "text-lg font-black font-outfit transition-all duration-300",
+                    location.pathname === link.href ? "text-blue-600 translate-x-2" : "text-slate-600 hover:text-slate-900"
                   )}
                 >
                   {link.name}
                 </Link>
               ))}
-              <div className="h-[1px] bg-slate-100 w-full my-2" />
+              <div className="h-[1px] bg-slate-200 w-full my-1" />
               <Link 
                 to="/get-started" 
-                onClick={() => setIsMenuOpen(false)}
-                className="btn-primary w-full text-center py-6 text-xl"
+                onClick={handleNavClick}
+                className="bg-gradient-to-r from-blue-600 to-purple-600 text-white font-black text-center py-3.5 rounded-full text-sm shadow-md"
               >
-                Discuss Project
+                Let's Collaborate
               </Link>
             </div>
           </motion.div>

@@ -23,8 +23,7 @@ const Contact = () => {
     setSubmitStatus('idle');
 
     try {
-      // Mocking successful submission and triggering mailto
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await new Promise(resolve => setTimeout(resolve, 800));
       
       const emailSubject = `New Contact Inquiry from ${formData.name}`;
       const emailBody = `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`;
@@ -41,94 +40,93 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: <Mail size={24} />, title: 'Email', value: 'skyrovix@gmail.com', link: 'mailto:skyrovix@gmail.com' },
-    { icon: <Phone size={24} />, title: 'Phone', value: '+91 98765 43210', link: 'tel:+919876543210' },
-    { icon: <MapPin size={24} />, title: 'Location', value: 'North 3rd Street, Pudukkottai, Tamil Nadu, India', link: 'https://maps.google.com/?q=Pudukkottai+Tamil+Nadu+India' },
+    { icon: <Mail size={22} />, title: 'Email', value: 'skyrovix@gmail.com', link: 'mailto:skyrovix@gmail.com' },
+    { icon: <Phone size={22} />, title: 'Phone', value: '+91 98765 43210', link: 'tel:+919876543210' },
+    { icon: <MapPin size={22} />, title: 'Location', value: 'North 3rd Street, Pudukkottai, Tamil Nadu, India', link: 'https://maps.google.com/?q=Pudukkottai+Tamil+Nadu+India' },
   ];
 
   const socialLinks = [
-    { icon: <FaLinkedin size={24} />, href: 'https://www.linkedin.com/in/hariharan-s-92b566381' },
-    { icon: <FaInstagram size={24} />, href: 'https://www.instagram.com/hari_mahesh_sk' },
-    { icon: <FaGithub size={24} />, href: 'https://github.com' },
+    { icon: <FaLinkedin size={22} />, href: 'https://www.linkedin.com/in/hariharan-s-92b566381' },
+    { icon: <FaInstagram size={22} />, href: 'https://www.instagram.com/hari_mahesh_sk' },
+    { icon: <FaGithub size={22} />, href: 'https://github.com' },
   ];
 
   return (
-    <section className="py-24 px-6 relative overflow-hidden bg-slate-50">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-20">
+    <section className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-slate-50/70 border-t border-slate-100">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        {/* Left Column info */}
         <motion.div
-           initial={{ opacity: 0, x: -50 }}
-           whileInView={{ opacity: 1, x: 0 }}
-           transition={{ duration: 0.8 }}
-           viewport={{ once: true }}
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="lg:col-span-6"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="inline-block px-5 py-2 rounded-2xl glass border-white text-primary font-black mb-8 shadow-xl shadow-blue-500/5"
-          >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-xs font-black text-blue-700 uppercase tracking-widest mb-6">
             Connect With Us
-          </motion.div>
-          <h2 className="text-5xl md:text-7xl font-black font-outfit mb-10 leading-tight text-slate-900">
-            Let's Start a <br />
-            <span className="text-gradient">Conversation</span>
+          </div>
+          
+          <h2 className="text-3xl sm:text-5xl font-black font-outfit mb-6 leading-tight text-slate-900">
+            Let's Build Something <br />
+            <span className="text-gradient">Extraordinary</span>
           </h2>
-          <p className="text-slate-500 text-xl mb-12 font-medium leading-relaxed">
-            Have a revolutionary project in mind? We'd love to hear from you. <br />
-            Let's build something extraordinary together.
+          
+          <p className="text-slate-600 text-base sm:text-lg mb-10 font-medium leading-relaxed max-w-xl">
+            Have a project in mind or looking for enterprise architecture guidance? Reach out and our core team will respond within 24 hours.
           </p>
 
-          <div className="space-y-8 mb-12">
+          <div className="space-y-4 mb-10">
             {contactInfo.map((info, i) => (
               <motion.a
                 key={info.title}
                 href={info.link}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
                 viewport={{ once: true }}
-                className="flex items-center gap-8 p-6 glass-card group hover:scale-[1.02] transition-transform"
+                className="flex items-center gap-5 p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 backdrop-blur-xl group hover:scale-[1.01] transition-all shadow-sm hover:shadow-md"
               >
-                <div className="p-5 rounded-[1.5rem] bg-blue-600 text-white shadow-xl shadow-blue-500/20 group-hover:rotate-6 transition-transform">
+                <div className="p-3.5 rounded-xl bg-blue-50 text-blue-600 border border-blue-200 group-hover:scale-110 transition-transform">
                   {info.icon}
                 </div>
                 <div>
-                  <h4 className="font-black text-slate-900 text-xl tracking-tight mb-1">{info.title}</h4>
-                  <p className="text-slate-500 font-bold">{info.value}</p>
+                  <h4 className="font-black text-slate-900 text-base tracking-tight mb-0.5">{info.title}</h4>
+                  <p className="text-slate-600 text-xs font-semibold">{info.value}</p>
                 </div>
               </motion.a>
             ))}
           </div>
 
-          <div className="flex gap-6">
-             {socialLinks.map((social, i) => (
-                <a 
-                  key={i} 
-                  href={social.href} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-16 h-16 rounded-2xl glass bg-white flex items-center justify-center text-slate-400 hover:text-white hover:bg-primary hover:scale-110 transition-all duration-300 shadow-xl shadow-slate-200"
-                >
-                  {social.icon}
-                </a>
-             ))}
+          <div className="flex gap-4">
+            {socialLinks.map((social, i) => (
+              <a 
+                key={i} 
+                href={social.href} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-white hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 shadow-sm"
+              >
+                {social.icon}
+              </a>
+            ))}
           </div>
         </motion.div>
 
+        {/* Right Form Card */}
         <motion.div
-           initial={{ opacity: 0, x: 50 }}
-           whileInView={{ opacity: 1, x: 0 }}
-           transition={{ duration: 0.8 }}
-           viewport={{ once: true }}
-           className="glass-card p-12 relative overflow-hidden bg-white border-white shadow-2xl rounded-[3rem]"
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="lg:col-span-6 p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-xl backdrop-blur-2xl relative overflow-hidden"
         >
-          <form onSubmit={handleSubmit} className="space-y-8 relative z-10">
-            <div className="space-y-3">
-              <label className="text-sm font-black text-slate-400 uppercase tracking-widest block ml-2">Full Name</label>
+          <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
+            <div className="space-y-2">
+              <label className="text-xs font-black text-slate-500 uppercase tracking-widest block ml-1">Full Name</label>
               <div className="relative">
-                <div className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-300">
-                   <User size={22} />
+                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                  <User size={18} />
                 </div>
                 <input
                   type="text"
@@ -137,16 +135,16 @@ const Contact = () => {
                   onChange={handleChange}
                   placeholder="Hariharan S"
                   required
-                  className="w-full pl-16 pr-8 py-5 rounded-[1.5rem] bg-slate-50 border-2 border-slate-100 focus:border-primary/30 focus:bg-white text-slate-900 font-bold outline-none transition-all"
+                  className="w-full pl-12 pr-6 py-4 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:bg-white text-slate-900 text-sm font-semibold outline-none transition-all placeholder:text-slate-400"
                 />
               </div>
             </div>
 
-            <div className="space-y-3">
-              <label className="text-sm font-black text-slate-400 uppercase tracking-widest block ml-2">Email Address</label>
+            <div className="space-y-2">
+              <label className="text-xs font-black text-slate-500 uppercase tracking-widest block ml-1">Email Address</label>
               <div className="relative">
-                <div className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-300">
-                   <AtSign size={22} />
+                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                  <AtSign size={18} />
                 </div>
                 <input
                   type="email"
@@ -155,25 +153,25 @@ const Contact = () => {
                   onChange={handleChange}
                   placeholder="hari@skyrovix.com"
                   required
-                  className="w-full pl-16 pr-8 py-5 rounded-[1.5rem] bg-slate-50 border-2 border-slate-100 focus:border-primary/30 focus:bg-white text-slate-900 font-bold outline-none transition-all"
+                  className="w-full pl-12 pr-6 py-4 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:bg-white text-slate-900 text-sm font-semibold outline-none transition-all placeholder:text-slate-400"
                 />
               </div>
             </div>
 
-            <div className="space-y-3">
-              <label className="text-sm font-black text-slate-400 uppercase tracking-widest block ml-2">Your Vision</label>
+            <div className="space-y-2">
+              <label className="text-xs font-black text-slate-500 uppercase tracking-widest block ml-1">Project Details</label>
               <div className="relative">
-                <div className="absolute left-6 top-7 text-slate-300">
-                   <MessageSquare size={22} />
+                <div className="absolute left-4 top-5 text-slate-400">
+                  <MessageSquare size={18} />
                 </div>
                 <textarea
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  rows={6}
-                  placeholder="Tell us about your amazing project idea..."
+                  rows={5}
+                  placeholder="Tell us about your project timeline & technical vision..."
                   required
-                  className="w-full pl-16 pr-8 py-5 rounded-[2rem] bg-slate-50 border-2 border-slate-100 focus:border-primary/30 focus:bg-white text-slate-900 font-bold outline-none transition-all resize-none"
+                  className="w-full pl-12 pr-6 py-4 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:bg-white text-slate-900 text-sm font-semibold outline-none transition-all resize-none placeholder:text-slate-400"
                 />
               </div>
             </div>
@@ -182,16 +180,16 @@ const Contact = () => {
               type="submit"
               disabled={isSubmitting}
               className={cn(
-                "btn-primary w-full flex items-center justify-center gap-4 py-6 text-xl",
+                "btn-primary w-full flex items-center justify-center gap-3 py-4 text-base rounded-xl",
                 isSubmitting && "opacity-70 cursor-not-allowed"
               )}
             >
               {isSubmitting ? (
-                <div className="w-8 h-8 border-3 border-white/20 border-t-white rounded-full animate-spin" />
+                <div className="w-6 h-6 border-2 border-white/20 border-t-white rounded-full animate-spin" />
               ) : (
                 <>
-                  Connect Project
-                  <Send size={24} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  <span>Send Project Request</span>
+                  <Send size={18} />
                 </>
               )}
             </button>
@@ -200,18 +198,19 @@ const Contact = () => {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-center space-y-2 bg-emerald-50 p-6 rounded-2xl border border-emerald-100"
+                className="text-center space-y-1 bg-emerald-50 p-4 rounded-xl border border-emerald-200"
               >
-                <p className="text-emerald-700 font-black text-xl">
-                  Inquiry Sent Successfully!
+                <p className="text-emerald-700 font-bold text-sm">
+                  Inquiry Dispatched Successfully!
                 </p>
-                <p className="text-emerald-600/80 font-bold text-sm">
-                  A confirmation email has been sent to your inbox automatically.
+                <p className="text-emerald-600 text-xs">
+                  We have launched your email client to complete the message transmission.
                 </p>
               </motion.div>
             )}
           </form>
         </motion.div>
+
       </div>
     </section>
   );
